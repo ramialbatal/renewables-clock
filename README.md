@@ -21,6 +21,13 @@ personal data). The link-preview picture (`img/og-image.png`) is refreshed every
 live widget (the answer and the counter), in the language and view you have open. The widget is the same page with
 `?embed=1`.
 
+## The story
+
+"The story in 100 light bulbs" explains the *All* view in six short steps (`js/story.js`, scrolling by clock-core's
+`startStory`). Each bulb is 1% of the world's electricity, and the same 100 bulbs stay in view while their colours change:
+a quiz (how many are renewable?), what lights the others, the change since 2000, a country where most are already green,
+and a slider to see when all 100 could be. The bulbs are whole numbers that always add up to 100 (`bulbs` in `js/model.js`).
+
 ## Data
 
 On load, the page fetches yearly electricity generation by source from
@@ -54,7 +61,7 @@ npx playwright install chromium   # once, for the smoke test
 npm run smoke        # real browser, real data, desktop and phone
 ```
 
-Settings live in `js/config.js`, calculations in `js/model.js` (unit tested), page code in `js/app.js`, the picture behind the header in `js/scene.js`. Shared helpers
+Settings live in `js/config.js`, calculations in `js/model.js` (unit tested), page code in `js/app.js`, the picture behind the header in `js/scene.js`, the story's picture in `js/story.js`. Shared helpers
 and styles come from [clock-core](https://github.com/ramialbatal/clock-core), pinned to an exact commit in `index.html` and `package.json`.
 How the clocks are built, lessons learned and rules for new code: [developer notes](https://github.com/ramialbatal/clock-core/tree/main/docs).
 

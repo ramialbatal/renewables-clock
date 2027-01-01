@@ -121,3 +121,31 @@ export function capacityModel(series, goal, target) {
     path: (t) => baseVal * Math.pow(goalGw / baseVal, (t - tBase) / (tGoal - tBase))
   };
 }
+
+/**
+ * The story's 100 bulbs for one year: whole bulbs by source that always add up to 100. `green` is the renewable
+ * share as displayed elsewhere on the page; the others are rounded so that the total stays right.
+ * @typedef {{ green: number, coal: number, gas: number, oil: number, nuclear: number }} Bulbs
+ * @param {YearMix} mix
+ * @returns {Bulbs}
+ */
+export function bulbs(mix) {
+  const share = (/** @type {number} */ twh) => (twh / mix.total) * 100;
+  const green = shown(share(mix.solar + mix.wind + mix.hydro + mix.bio + mix.otherRen), 0);
+  const exact = { coal: share(mix.coal), gas: share(mix.gas), oil: share(mix.oil), nuclear: share(mix.nuclear) };
+  const keys = /** @type {(keyof typeof exact)[]} */ (Object.keys(exact));
+  const out = { green, coal: 0, gas: 0, oil: 0, nuclear: 0 };
+  for (const k of keys) out[k] = Math.floor(exact[k]);
+  let left = 100 - keys.reduce((s, k) => s + out[k], green);
+  // The bulbs still missing go to the largest remainders
+  for (const k of keys.sort((a, b) => exact[b] % 1 - exact[a] % 1)) if (left > 0) { out[k]++; left--; }
+  return out;
+}
+
+/**
+ * The year the last of the 100 bulbs turns green; Infinity if none does.
+ * @param {number} green    renewable bulbs in year `from`
+ * @param {number} perYear  bulbs that turn green every year
+ * @param {number} from
+ */
+export const yearAllGreen = (green, perYear, from) => (green >= 100 ? from : perYear > 0 ? from + Math.ceil((100 - green) / perYear) : Infinity);

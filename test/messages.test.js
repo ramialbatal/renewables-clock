@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { addStrings, setLang } from "clock-core";
-import { allHeadline, sourceHeadline, goalStatus, shareStatus, trendBadge } from "../js/messages.js";
+import { allHeadline, sourceHeadline, goalStatus, shareStatus, trendBadge, guessComment, paceResult } from "../js/messages.js";
 import fr from "../js/i18n/fr.js";
 
 test("allHeadline: one clear answer per tripling verdict, with a fallback before capacity data arrives", () => {
@@ -52,4 +52,18 @@ test("messages in another language: the source's name starts the sentence with a
     assert.equal(sourceHeadline("wind", 0.05).text, "Elle a progressé de 5,0\u202f% sur la dernière année connue et remplace une partie du charbon et du gaz.");
     assert.equal(allHeadline("close", 0.1, 2030).tone, "warn");   // verdicts are keys, so they work in every language
   } finally { setLang("en"); }
+});
+
+test("guessComment: close, or fewer or more than the guess", () => {
+  assert.equal(guessComment(36, 34), "Very close!");
+  assert.match(guessComment(50, 34), /fewer/);
+  assert.match(guessComment(10, 34), /more/);
+});
+
+test("paceResult: the year all bulbs are green, compared with today's pace", () => {
+  const at = (/** @type {number} */ n) => paceResult(n, 2, 34, 2025);
+  assert.deepEqual([at(2).tone, at(2).title, at(2).text], ["warn", "All 100 green around 2058", "That is today's pace. Can we go faster?"]);
+  assert.deepEqual([at(4).tone, at(4).title, at(4).text], ["ok", "All 100 green around 2042", "At today's pace, it would be around 2058."]);
+  assert.deepEqual([at(0).tone, at(0).title], ["bad", "All 100 green: never"]);
+  assert.ok(!paceResult(1, 0, 34, 2025).text);   // no progress last year: nothing to compare with
 });

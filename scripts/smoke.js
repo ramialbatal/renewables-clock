@@ -1,6 +1,6 @@
 // End-to-end smoke test: serves this repository locally, opens the page in headless Chromium at desktop
 // and phone width, and checks that real data loads, counters tick, verdicts show, the header picture paints,
-// nothing scrolls sideways, no em or en dashes reach the page, and no errors or warnings appear in the console.
+// the scroll story works, nothing scrolls sideways, no em or en dashes reach the page, and no errors or warnings appear in the console.
 // Settings come from the "smoke" field in package.json.
 //
 //   npm run smoke                        uses the pinned clock-core release from jsDelivr
@@ -90,6 +90,35 @@ for (const { query, hash, lang } of runs) {
       return !!px && px[3] > 0;
     });
     if (!painted) failures.push(`${name}: the header picture (canvas.scene) did not paint`);
+    // The scroll story, if this view has one: every step takes its turn, its picture paints, the guess gets an answer.
+    for (const step of await page.locator("[data-step]:visible").all()) {
+      const id = await step.getAttribute("data-step");
+      await step.evaluate((el) => {
+        const pic = /** @type {HTMLElement} */ (document.querySelector(".story-picture")), box = /** @type {HTMLElement} */ (pic.parentElement);
+        const covered = pic.offsetWidth > box.clientWidth * 0.8 ? pic.offsetHeight : 0;   // on phones the picture is on top
+        scrollTo(0, el.getBoundingClientRect().top + scrollY - covered - 10);
+      });
+      try { await page.waitForFunction((n) => document.querySelector("[data-step].on")?.getAttribute("data-step") === n, id, { timeout: 5000 }); }
+      catch { failures.push(`${name}: story step "${id}" never became the current one`); }
+    }
+    if (await page.locator("#guess-show:visible").count()) {
+      await page.click("#guess-show");
+      if (!(await page.locator("#guess-real").innerText()).trim()) failures.push(`${name}: the story's guess has no answer`);
+      const drawn = await page.evaluate(() => {
+        const c = /** @type {HTMLCanvasElement} */ (document.querySelector(".story-picture canvas"));
+        return !!c.width && !!c.getContext("2d")?.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0);
+      });
+      if (!drawn) failures.push(`${name}: the story's picture did not paint`);
+      await page.click('[data-step="guess"] .story-next');
+      try {   // it must land with the next step's title in view, not hidden under the picture
+        await page.waitForFunction(() => {
+          const next = /** @type {HTMLElement} */ (document.querySelector('[data-step="guess"]')?.nextElementSibling);
+          const top = next.getBoundingClientRect().top, pic = /** @type {HTMLElement} */ (document.querySelector(".story-picture")).getBoundingClientRect();
+          return next.classList.contains("on") && document.activeElement === next && (pic.width < innerWidth * 0.8 || Math.abs(top - pic.bottom) < 3);
+        }, null, { timeout: 5000 });
+      }
+      catch { failures.push(`${name}: the story's Continue button does not move on`); }
+    }
     const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
     if (scrollW > Number(w)) failures.push(`${name}: page is ${scrollW}px wide (horizontal scroll)`);
     const text = await page.evaluate(() => document.title + "\n" + document.body.innerText);

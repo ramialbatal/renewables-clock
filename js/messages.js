@@ -5,6 +5,7 @@
  * numbers and method details belong behind "More". The words are in js/i18n/ (English in en.js).
  */
 import { shown, shownSign, pct, message, t, locale, addStrings } from "clock-core";
+import { yearAllGreen } from "./model.js";
 import en from "./i18n/en.js";
 
 addStrings("en", en);   // the English words; app.js adds the visitor's language on top
@@ -91,4 +92,26 @@ export function trendBadge(growth) {
   if (growth == null) return { tone: "", label: "" };
   const s = shownSign(growth * 100, 1);
   return s > 0 ? { tone: "ok", label: t("msg.badge.up") } : s < 0 ? { tone: "bad", label: t("msg.badge.down") } : { tone: "warn", label: t("msg.badge.flat") };
+}
+
+/**
+ * The quiz: how a guess compares with the real number of renewable bulbs.
+ * @param {number} guess @param {number} real  out of 100
+ */
+export const guessComment = (guess, real) => t(Math.abs(guess - real) <= 3 ? "msg.guess.close" : guess > real ? "msg.guess.fewer" : "msg.guess.more");
+
+/**
+ * The look ahead: when all 100 bulbs are green at the chosen pace. Green by 2050, the year most countries aim to
+ * stop adding CO₂; red when it takes until after 2100 or never happens.
+ * @param {number} perYear  bulbs that turn green every year, as chosen
+ * @param {number} today    the same, over the latest official year
+ * @param {number} green    renewable bulbs in year `from`
+ * @param {number} from     latest official year
+ * @returns {Message}
+ */
+export function paceResult(perYear, today, green, from) {
+  const year = yearAllGreen(green, perYear, from), now = yearAllGreen(green, today, from);
+  const title = Number.isFinite(year) ? t("msg.pace.year", { year }) : t("msg.pace.never");
+  const text = perYear === today ? t("msg.pace.today") : Number.isFinite(now) ? t("msg.pace.compare", { year: now }) : "";
+  return message(year <= 2050 ? "ok" : year <= 2100 ? "warn" : "bad", title, text);
 }
