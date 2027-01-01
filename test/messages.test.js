@@ -10,7 +10,7 @@ test("allHeadline: one clear answer per tripling verdict, with a fallback before
   assert.equal(allHeadline("onTrack", 0.1, 2030).tone, "ok");
   assert.equal(allHeadline("offTrack", 0.1, 2030).title, "Growing, but too slowly");
   assert.equal(allHeadline("backwards", -0.01, 2030).tone, "bad");
-  assert.equal(allHeadline("tripled", 0.1, 2030).title, "Renewables have tripled");
+  assert.equal(allHeadline("tripled", 0.1, 2030).title, "Clean power has tripled");
   assert.equal(allHeadline(null, 0.086, 2030).title, "Clean power is growing");
 });
 
@@ -48,7 +48,7 @@ test("messages in another language: the source's name starts the sentence with a
   addStrings("fr", fr);
   setLang("fr");
   try {
-    assert.equal(sourceHeadline("solar", 0.297).title, "L’énergie solaire est en plein essor");
+    assert.equal(sourceHeadline("solar", 0.297).title, "L’énergie solaire bondit");
     assert.equal(sourceHeadline("wind", 0.05).text, "Elle a progressé de 5,0\u202f% sur la dernière année connue et remplace une partie du charbon et du gaz.");
     assert.equal(allHeadline("close", 0.1, 2030).tone, "warn");   // verdicts are keys, so they work in every language
   } finally { setLang("en"); }

@@ -21,9 +21,9 @@ export default {
   "msg.power.hydro": "hydro power",
 
   // The answer at the top (messages.js)
-  "msg.all.tripled.t": "Renewables have tripled",
+  "msg.all.tripled.t": "Clean power has tripled",
   "msg.all.tripled.x": "The world has already met its goal of tripling clean power by {year}.",
-  "msg.all.onTrack.t": "On track to triple clean power",
+  "msg.all.onTrack.t": "On track to triple",
   "msg.all.onTrack.x": "Solar, wind and other clean power are growing fast enough to triple by {year}.",
   "msg.all.close.t": "Almost on track",
   "msg.all.close.x": "Clean power is growing fast, but not quite fast enough to triple by {year}.",

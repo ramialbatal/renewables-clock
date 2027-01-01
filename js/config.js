@@ -23,7 +23,7 @@
  *   columns: Record<Column, string>, sources: Record<"all" | "solar" | "wind" | "hydro", Source>,
  *   capacity: CapacityGoal, defaultSource: "all" | "solar" | "wind" | "hydro",
  *   source: string, sourceUrl: string, historyFrom: number, trendYears: number, maxGrowth: number,
- *   storyFrom: number, storyExample: string, homeMwh: number,
+ *   chartFrom: number, storyFrom: number, storyExample: string, homeMwh: number,
  *   world: string, countries: Country[]
  * }} Config
  */
@@ -54,6 +54,7 @@ export default {
     wind:  { label: "Wind", long: "wind electricity", parts: ["wind"] },
     hydro: { label: "Hydro", long: "hydroelectricity", parts: ["hydro"] }
   },
+  chartFrom: 2015,   // first year of the small picture in the answer
   // COP28 goal: triple renewable capacity to at least 11,000 GW by 2030 (from the 2022 level).
   // Installed capacity comes from IRENA via Our World in Data's indicator API (values are end-of-year GW).
   capacity: {

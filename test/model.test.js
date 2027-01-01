@@ -45,6 +45,7 @@ test("seriesFor and generationEntry: totals, share of electricity, capped projec
 test("capacityModel: world goal, on-track path, verdicts", () => {
   const world = { 2022: 3379, 2024: 4462, 2025: 5155 };
   const m = capacityModel(world, { base: 2022, targetYear: 2030 }, 11000);
+  assert.deepEqual(Object.fromEntries(m.history), world);
   close(m.p.growth, 5155 / 4462 - 1);
   close(m.needed, Math.pow(11000 / 5155, 1 / 5) - 1);       // from end of 2025 to end of 2030
   assert.equal(m.verdict.key, "close");
