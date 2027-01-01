@@ -55,15 +55,15 @@ export function sourceHeadline(key, growth) {
 /**
  * Traffic light: the tripling goal (installed capacity).
  * @param {GoalKey} goal      verdict key from capacityModel
- * @param {number} pctOfGoal  installed now as % of the goal (53.3)
  * @param {number} growth     latest yearly growth of capacity (0.155)
  * @param {number} needed     growth needed per year to triple on time (0.164)
+ * @param {number} year       the goal's year
  * @returns {Message}
  */
-export function goalStatus(goal, pctOfGoal, growth, needed) {
+export function goalStatus(goal, growth, needed, year) {
   const k = goalKey(goal);
-  if (k === "tripled") return message("ok", t("msg.goal.tripled"), t("msg.goal.done", { pct: pct(pctOfGoal, 0) }));
-  const text = t("msg.goal.text", { pct: pct(pctOfGoal, 0), growth: pct(growth * 100), needed: pct(needed * 100) });
+  if (k === "tripled") return message("ok", t("msg.goal.tripled"), t("msg.goal.done", { year }));
+  const text = t("msg.goal.text", { year, growth: pct(growth * 100), needed: pct(needed * 100) });
   const tone = k === "onTrack" ? "ok" : k === "backwards" ? "bad" : "warn";
   return message(tone, t(`msg.goal.${k}`), text);
 }

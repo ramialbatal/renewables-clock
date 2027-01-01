@@ -41,11 +41,11 @@ export default {
   "msg.src.down.x": "It fell {pct} in the latest year. Dry years can cut hydropower, for example.",
 
   // Traffic lights (messages.js)
-  "msg.goal.text": "{pct} of the way there. Growing {growth} a year; needs {needed}.",
-  "msg.goal.done": "{pct} of the goal installed.",
+  "msg.goal.text": "In 2023, countries promised to triple clean power by {year}. It is growing {growth} a year and needs {needed}.",
+  "msg.goal.done": "In 2023, countries promised to triple clean power by {year}. They already have.",
   "msg.goal.tripled": "Goal reached",
-  "msg.goal.onTrack": "On track",
-  "msg.goal.close": "Almost there",
+  "msg.goal.onTrack": "Fast enough",
+  "msg.goal.close": "A little too slow",
   "msg.goal.offTrack": "Too slow",
   "msg.goal.backwards": "Going backwards",
   "msg.share.t": "{pct} of the world's electricity",
@@ -58,10 +58,11 @@ export default {
 
   // The tripling goal (model.js and app.js)
   "goal.tripled": "Tripled",
-  "a.goalLabel": "Goal: triple clean power by {year}",
+  "a.goalLabel": "Today: {pct} of the goal",
+  "a.promise": "Are we keeping our promise?",
+  "a.standing": "Where we stand",
   "a.ofGoal": "{pct} of the goal",
   "a.shareOf": "{power}'s share",
-  "a.growingYet": "Growing this year?",
   "a.cardGoalTitle": "Installed renewable capacity toward 3× its {base} level by {year}",
   "a.cardGoal": "Capacity ×{multiple} vs {base} · goal ×3 by {year}",
   "a.cardGrowth": "Growth {pct} a year",
