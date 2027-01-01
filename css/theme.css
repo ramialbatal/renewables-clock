@@ -20,10 +20,8 @@ body[data-src="hydro"] { --accent: #4f8dff; --accent-2: #9fc0ff; --tint: #121b33
   .gas-bar { gap: 6px; }
 }
 
-/* The story: the 100 bulbs' caption and key, the jump button, the quiz and the result of the look ahead */
+/* The story: the 100 bulbs' caption and key, the quiz and the result of the look ahead */
 body:not([data-src="all"]) .all-only { display: none; }
-.story-jump { margin-top: 16px; }
-html[data-embed] .story-jump { display: none; }
 .pic-caption { margin: 0 0 6px; color: var(--muted); }
 .pic-caption b { font-size: 1.5rem; line-height: 1; color: var(--accent-2); font-variant-numeric: tabular-nums; }
 .pic-key { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 10px; height: 3em; margin: 6px 0 0; font-size: .78rem; line-height: 1.5; color: var(--muted); }   /* always two lines, so the bulbs never move */

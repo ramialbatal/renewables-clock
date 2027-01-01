@@ -72,10 +72,10 @@
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
   <link rel="preconnect" href="https://api.ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f4ba6c208d47d663fbaf4558ea4a90d8c0423ce9/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@8ce7db533877b8294ac6ce9d504627999696b865/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f4ba6c208d47d663fbaf4558ea4a90d8c0423ce9/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@8ce7db533877b8294ac6ce9d504627999696b865/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -149,7 +149,6 @@
       <p class="unit" data-i18n="hero.unit">megawatt-hours · about <b id="world-rate">0</b> more every second</p>
       <p class="since" data-i18n="hero.since">+<b id="world-since">0</b> MWh since you opened this page</p>
       <p class="since" data-i18n="hero.homes">Every second, enough to power about <b data-homes></b> European homes for a year</p>
-      <button type="button" class="story-jump all-only" id="story-jump" hidden><span data-i18n="hero.story">See the story in one minute</span></button>
       <details class="more-info">
         <summary data-i18n="hero.more">More about this number</summary>
         <div class="progress" aria-hidden="true"><i id="world-bar"></i></div>

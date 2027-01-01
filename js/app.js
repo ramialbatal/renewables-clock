@@ -341,8 +341,7 @@ const startStory = C.once(async () => {
   speed.addEventListener("input", showPace);
   showPace();
 
-  $("story-jump").addEventListener("click", C.startStory(box, picture.show, check).open);
-  $("story-jump").hidden = false;
+  return C.startStory(box, picture.show, { onCheck: check, onEnd: deck.numbers });
 });
 
 // ---- Boot and source switching -----------------------------------------------------------
@@ -350,6 +349,7 @@ const startStory = C.once(async () => {
 function applyLabels(key) {
   const src = CFG.sources[key];
   document.body.dataset.src = key;
+  deck.update();
   scene.redraw();
   document.title = t(`meta.title.${key}`);
   C.fill("src-label", C.tOr(`src.${key}.label`, src.label));
@@ -399,7 +399,7 @@ async function show(key) {
 const fromHash = () => location.hash.slice(1);
 document.querySelectorAll(".gas-switch button").forEach((b) => b.addEventListener("click", () => {
   const src = /** @type {HTMLElement} */ (b).dataset.src ?? CFG.defaultSource;
-  history.replaceState(null, "", location.pathname + location.search + (src === CFG.defaultSource ? "" : "#" + src));
+  history.replaceState(history.state, "", location.pathname + location.search + (src === CFG.defaultSource ? "" : "#" + src));
   show(src);
 }));
 window.addEventListener("hashchange", () => show(fromHash()));
@@ -412,6 +412,7 @@ C.wireActions(actions);
 const scene = C.startScene(document.querySelector("canvas.scene"), renewablesScene(() => document.body.dataset.src),
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
+const deck = C.startDeck(() => document.body.dataset.src === "all" ? async () => (await startStory()).open() : null);
 C.fill("year", YEAR);
 C.fill("source", CFG.source);
 C.fill("cap-source", CFG.capacity.source);

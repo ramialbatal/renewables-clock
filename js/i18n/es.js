@@ -193,7 +193,6 @@ export default {
   "story.said": "Dijiste {n}.",
   "story.perYear": "+{n} cada año",
   "hero.homes": "Cada segundo, suficiente para unos <b data-homes></b> hogares europeos durante un año",
-  "hero.story": "Ver la historia en un minuto",
   "story.title": "La historia en 100 bombillas",
   "s1.h": "Imagina el mundo como 100 bombillas",
   "s1.p": "Juntas son <b>toda la electricidad</b> que produce el mundo: para hogares, fábricas, trenes y teléfonos. Y cada bombilla necesita una energía que la encienda.",

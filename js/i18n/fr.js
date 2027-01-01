@@ -193,7 +193,6 @@ export default {
   "story.said": "Vous avez dit {n}.",
   "story.perYear": "+{n} par an",
   "hero.homes": "Chaque seconde, de quoi alimenter environ <b data-homes></b> foyers européens pendant un an",
-  "hero.story": "Voir l’histoire en une minute",
   "story.title": "L’histoire en 100 ampoules",
   "s1.h": "Imaginez le monde en 100 ampoules",
   "s1.p": "Ensemble, elles sont <b>toute l’électricité</b> que le monde produit : pour les maisons, les usines, les trains et les téléphones. Et il faut une énergie pour allumer chacune d’elles.",
