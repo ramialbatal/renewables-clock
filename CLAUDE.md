@@ -19,3 +19,7 @@
 - Writing style: no em dashes or en dashes anywhere (text, comments, images). Professional but approachable.
 - Before finishing: `npm run check` and `npm run smoke` (use `CLOCK_CORE_DIR=../clock-core` to test against a local
   clock-core checkout).
+- Every claim has a source: `js/sources.js` ("Where do these numbers come from?", also opened by a link ending in
+  `#sources`), with its words in the `from.*` keys. A new claim needs an entry there, from the original source. When IRENA,
+  the IEA or Ember bring out a new edition, check the figures in the `from.*` texts. Say "renewable", not "clean": clean
+  power often includes nuclear.

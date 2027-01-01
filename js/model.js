@@ -107,11 +107,14 @@ export function capacityModel(series, goal, target) {
   const goalGw = target ?? baseVal * 3;
   const tBase = goal.base + 1, tGoal = goal.targetYear + 1, tLast = p.lastYear + 1;
   const needed = neededGrowth(p.lastValue, goalGw, tGoal - tLast);
+  const added = p.lastValue - series[p.lastYear - 1];
   const multiple = p.lastValue / baseVal;
   const done = shown(p.lastValue / goalGw * 3, 1) >= 3;   // "Tripled" when the multiple of the goal, as displayed, reaches 3.0
   return {
     p, baseVal, goal: goalGw, needed,
     multiple,
+    /** How many times last year's new capacity is needed, on average, every year until the goal. */
+    times: (goalGw - p.lastValue) / (goal.targetYear - p.lastYear) / added,
     /** Official years, as [year, GW] @type {[number, number][]} */
     history: p.years.map((y) => [y, series[y]]),
     // compared as displayed (growth and needed are shown as percentages with 1 decimal)

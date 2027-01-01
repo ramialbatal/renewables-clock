@@ -6,6 +6,7 @@
 import * as C from "clock-core";
 import CFG from "./config.js";
 import actions from "./actions.js";
+import sources from "./sources.js";
 import { indexGeneration, indexCapacity, generationEntry, capacityModel, bulbs } from "./model.js";
 import { allHeadline, sourceHeadline, goalStatus, shareStatus, trendBadge, upFirst, guessComment, paceResult } from "./messages.js";
 import { renewablesScene } from "./scene.js";
@@ -132,7 +133,7 @@ let worldCap = null;                   // world tripling-goal model, once capaci
 
 /**
  * The picture in the answer. All renewables: capacity and the path to triple it. One source: the power it makes.
- * Capacity is counted at the end of each year, so "now" sits one year back.
+ * Only official years are drawn; capacity is counted at the end of each year.
  * @param {SourceKey} srcKey @param {ReturnType<typeof generationEntry>} world
  */
 function answerChart(srcKey, world) {
@@ -141,8 +142,8 @@ function answerChart(srcKey, world) {
     const m = worldCap;
     if (!m) return "";
     const steps = Array.from({ length: K.targetYear - K.base + 1 }, (_, i) => K.base + i);
-    return C.promiseChart({ from, to: K.targetYear, now: YEAR,
-      real: [...m.history.filter(([y]) => y >= from && y < YEAR - 1), [YEAR - 1, m.now(YEAR)]], promise: steps.map((y) => [y, m.path(y + 1)]) });
+    return C.promiseChart({ from, to: K.targetYear, now: m.p.lastYear, goal: t("a.chartGoal"),
+      real: m.history.filter(([y]) => y >= from), promise: steps.map((y) => [y, m.path(y + 1)]) });
   }
   const years = world.years.filter((y) => y >= from);
   return C.promiseChart({ from, to: years[years.length - 1], real: years.map((y) => [y, world.series[y]]) });
@@ -155,14 +156,14 @@ function answerChart(srcKey, world) {
 function renderStanding(srcKey, world) {
   const K = CFG.capacity;
   C.showAnswer(srcKey === "all"
-    ? allHeadline(worldCap?.verdict.key ?? null, world.growth, K.targetYear)
+    ? allHeadline(worldCap?.verdict.key ?? null, world.growth, K.targetYear, worldCap ? { times: worldCap.times, last: worldCap.p.lastYear } : undefined)
     : sourceHeadline(srcKey, world.growth), answerChart(srcKey, world));
   const cards = [];
   if (worldCap) {
-    const pctOfGoal = (worldCap.now(C.tYears()) / K.target) * 100;
-    cards.push(C.statusCard({ label: t("a.goalLabel", { pct: pct(pctOfGoal, 0) }), pct: pctOfGoal,
+    const pctOfGoal = (worldCap.p.lastValue / K.target) * 100;
+    cards.push(C.statusCard({ label: t("a.goalLabel", { year: worldCap.p.lastYear, pct: pct(pctOfGoal, 0) }), pct: pctOfGoal,
       barLabel: t("a.ofGoal", { pct: pct(pctOfGoal, 0) }),
-      msg: goalStatus(worldCap.verdict.key, worldCap.p.growth, worldCap.needed, K.targetYear) }));
+      msg: goalStatus(worldCap.verdict.key, worldCap.p.growth, worldCap.needed, K.targetYear, worldCap.p.lastYear) }));
   }
   // In the "All" view the story already tells the share and the growth, so only the goal is left to say.
   const goalOnly = srcKey === "all" && !!worldCap;
@@ -317,6 +318,8 @@ const startStory = C.once(async () => {
   const country = data[CFG.storyExample], mix = country.years[Math.max(...Object.keys(country.years).map(Number))];
   const example = bulbs(mix).green;
   const sunWind = long.years[last];
+  const share = (/** @type {number} */ y) => CFG.sources.all.parts.reduce((s, k) => s + long.years[y][k], 0) / long.years[y].total * 100;
+  const average = (share(last) - share(middle)) / (last - middle);   // bulbs a year, not rounded
 
   C.fill("bulbs-green", today.green);
   C.fill("bulbs-fuel", today.coal + today.gas + today.oil);
@@ -349,7 +352,7 @@ const startStory = C.once(async () => {
   const speed = /** @type {HTMLInputElement} */ ($("pace"));
   speed.value = String(pace);
   const showPace = () => {
-    const n = speed.valueAsNumber, result = paceResult(n, pace, today.green, last);
+    const n = speed.valueAsNumber, result = paceResult(n, { green: today.green, year: last, pace, average, since: middle });
     $("pace-out").textContent = t("story.perYear", { n });
     $("pace-result").dataset.tone = result.tone;
     $("pace-title").textContent = `${result.icon} ${result.title}`;
@@ -430,6 +433,7 @@ C.wireActions(actions);
 const scene = C.startScene(document.querySelector("canvas.scene"), renewablesScene(() => document.body.dataset.src),
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
+C.wireSources(sources);
 const deck = C.startDeck(() => document.body.dataset.src === "all" ? async () => (await startStory()).open() : null,
   $("countries-title"));
 C.fill("year", YEAR);
