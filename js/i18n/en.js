@@ -110,4 +110,27 @@ export default {
   "act.efficiency.x": "Efficient appliances, LED bulbs and good insulation cut the power we need, so clean electricity covers more of it. Countries have agreed to double efficiency gains by 2030.",
   "act.grids.t": "Ask for faster connections",
   "act.grids.x": "Ask leaders to speed up permits and power lines: at least 3,000 gigawatts of renewable projects are waiting in line to connect to the grid.",
+
+  // The story in 100 light bulbs
+  "msg.guess.close": "Very close!",
+  "msg.guess.fewer": "It is fewer than that.",
+  "msg.guess.more": "Good news: it is more than that!",
+  "msg.pace.year": "All 100 green around {year}",
+  "msg.pace.never": "All 100 green: never",
+  "msg.pace.today": "That is today's pace. Can we go faster?",
+  "msg.pace.compare": "At today's pace, it would be around {year}.",
+  "story.pic.all": "bulbs: all the world's electricity",
+  "story.pic.guess": "green bulbs: your guess",
+  "story.pic.others": "bulbs that are not renewable",
+  "story.pic.year": "renewable bulbs in {year}",
+  "story.pic.example": "renewable bulbs in Brazil",
+  "story.key.green": "Renewable",
+  "story.key.other": "Not renewable",
+  "story.key.coal": "Coal",
+  "story.key.gas": "Gas",
+  "story.key.oil": "Oil",
+  "story.key.nuclear": "Nuclear",
+  "story.of100": "{n} out of 100",
+  "story.said": "You said {n}.",
+  "story.perYear": "+{n} every year"
 };

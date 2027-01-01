@@ -23,6 +23,7 @@
  *   columns: Record<Column, string>, sources: Record<"all" | "solar" | "wind" | "hydro", Source>,
  *   capacity: CapacityGoal, defaultSource: "all" | "solar" | "wind" | "hydro",
  *   source: string, sourceUrl: string, historyFrom: number, trendYears: number, maxGrowth: number,
+ *   storyFrom: number, storyExample: string, homeMwh: number,
  *   world: string, countries: Country[]
  * }} Config
  */
@@ -69,6 +70,9 @@ export default {
   historyFrom: 2015,   // first year fetched
   trendYears: 1,       // growth trend = average annual change over the last N years (1 = latest year-on-year change)
   maxGrowth: 0.5,      // cap on the yearly growth used for projecting (50%), so tiny fast-growing bases don't run away
+  storyFrom: 2000,     // first year of the story's 100 bulbs
+  storyExample: "BRA", // the story's country with mostly renewable electricity (its text names it: index.html, s5.*)
+  homeMwh: 4,          // electricity an average European home uses in a year, rounded (a MWh is about three months)
   world: "OWID_WRL",
   // Same countries as the Emissions Clock, so the two pages can be compared.
   countries: [

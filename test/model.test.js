@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseCsv } from "clock-core";
-import { indexGeneration, indexCapacity, seriesFor, generationEntry, capacityModel } from "../js/model.js";
+import { indexGeneration, indexCapacity, seriesFor, generationEntry, capacityModel, bulbs, yearAllGreen } from "../js/model.js";
 import CFG from "../js/config.js";
 import "../js/messages.js";   // registers the English words (the "Tripled" verdict text)
 
@@ -85,3 +85,18 @@ test("capacityModel verdict compares growth as displayed", () => {
 function zeros() {
   return Object.fromEntries(Object.keys(CFG.columns).map((k) => [k, 0]));
 }
+
+test("bulbs: whole bulbs that always add up to 100, with the renewable share as displayed", () => {
+  // The world in 2025, in TWh: 33.8% renewable, which rounds to 34
+  const world = { solar: 2764, wind: 2701, hydro: 4448, bio: 726, otherRen: 100, nuclear: 2796, gas: 6926, oil: 826, coal: 10485, total: 31772 };
+  assert.deepEqual(bulbs(world), { green: 34, coal: 33, gas: 22, oil: 2, nuclear: 9 });
+  const thirds = { solar: 1, wind: 0, hydro: 0, bio: 0, otherRen: 0, nuclear: 0, gas: 1, oil: 0, coal: 1, total: 3 };
+  assert.equal(Object.values(bulbs(thirds)).reduce((a, b) => a + b), 100);
+});
+
+test("yearAllGreen: the year the last bulb turns green", () => {
+  assert.equal(yearAllGreen(34, 2, 2025), 2058);
+  assert.equal(yearAllGreen(34, 10, 2025), 2032);   // 6.6 years: during the seventh
+  assert.equal(yearAllGreen(34, 0, 2025), Infinity);
+  assert.equal(yearAllGreen(100, 0, 2025), 2025);
+});

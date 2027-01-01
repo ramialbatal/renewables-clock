@@ -6,9 +6,10 @@
 import * as C from "clock-core";
 import CFG from "./config.js";
 import actions from "./actions.js";
-import { indexGeneration, indexCapacity, generationEntry, capacityModel } from "./model.js";
-import { allHeadline, sourceHeadline, goalStatus, shareStatus, trendBadge, upFirst } from "./messages.js";
+import { indexGeneration, indexCapacity, generationEntry, capacityModel, bulbs } from "./model.js";
+import { allHeadline, sourceHeadline, goalStatus, shareStatus, trendBadge, upFirst, guessComment, paceResult } from "./messages.js";
 import { renewablesScene } from "./scene.js";
+import { storyPicture } from "./story.js";
 
 const { YEAR, fmt, pct, setText, escapeHtml, t } = C;
 const MWH_PER_TWH = 1e6;
@@ -23,11 +24,13 @@ const codes = [CFG.world, ...CFG.countries.map((c) => c.code)];
 // drops years with any blank cell and loses countries such as Saudi Arabia.
 const loadGeneration = C.once(async () => {
   const q = new URLSearchParams({ ...CFG.chartParams, v: "1", csvType: "full", useColumnShortNames: "true" });
-  const data = indexGeneration(await C.fetchCsv(`${CFG.apiBase}${CFG.chart}.csv?${q}`), codes, CFG);
+  const rows = await C.fetchCsv(`${CFG.apiBase}${CFG.chart}.csv?${q}`);
+  const data = indexGeneration(rows, codes, CFG);
   if (!data[CFG.world]) throw new Error("World total missing from response");
   const missing = CFG.countries.filter((c) => !data[c.code]).map((c) => c.code);
   if (missing.length) console.warn("No generation data for:", missing.join(", "));
-  return { data, fetchedAt: new Date() };
+  const long = indexGeneration(rows, [CFG.world], { ...CFG, historyFrom: CFG.storyFrom })[CFG.world];   // the story looks further back
+  return { data, long, fetchedAt: new Date() };
 });
 
 // Capacity (for the COP28 goal) is optional: if it fails, the goal section stays hidden.
@@ -173,6 +176,7 @@ function render(data, cap, srcKey) {
   C.fill("first", world.years[0]);
   C.fill("trend-from", world.trendFrom);
   $("world-rate").textContent = fmt[0].format(wRate);
+  C.fill("homes", fmt[0].format(wRate / CFG.homeMwh));
   $("world-annual").textContent = fmt[0].format(world.annual);
   $("world-official").textContent = fmt[0].format(world.lastValue);
   const gSign = C.shownSign(world.growth * 100, 1);
@@ -280,6 +284,68 @@ function renderMix(v) {
       <b>${pct((x / v.total) * 100)}</b></div>`).join("");
 }
 
+// ---- The story ----------------------------------------------------------------------------
+/** The story, drawn once from the world's electricity by source; it only shows in the "All" view. */
+const startStory = C.once(async () => {
+  const { data, long } = await loadGeneration();
+  const years = Object.keys(long.years).map(Number).sort((a, b) => a - b);
+  const first = years[0], last = years[years.length - 1], middle = CFG.historyFrom;
+  /** @type {Record<number, number>} */
+  const green = Object.fromEntries(years.map((y) => [y, bulbs(long.years[y]).green]));
+  const today = bulbs(long.years[last]), pace = Math.max(0, green[last] - green[last - 1]);
+  const country = data[CFG.storyExample], mix = country.years[Math.max(...Object.keys(country.years).map(Number))];
+  const example = bulbs(mix).green;
+  const sunWind = long.years[last];
+
+  C.fill("bulbs-green", today.green);
+  C.fill("bulbs-fuel", today.coal + today.gas + today.oil);
+  C.fill("bulbs-nuclear", today.nuclear);
+  C.fill("bulbs-sun-wind", C.shown(((sunWind.solar + sunWind.wind) / sunWind.total) * 100, 0));
+  C.fill("bulbs-first", green[first]);
+  C.fill("bulbs-middle", green[middle]);
+  C.fill("bulbs-example", example);
+  C.fill("bulbs-pace", pace);
+  C.fill("story-first", first);
+  C.fill("story-middle", middle);
+
+  const box = $("story");
+  const picture = storyPicture(/** @type {HTMLElement} */ (box.querySelector(".story-picture")), { green, today, first, last, example });
+
+  // The quiz
+  const guess = /** @type {HTMLInputElement} */ ($("guess"));
+  const showGuess = () => { $("guess-out").textContent = t("story.of100", { n: guess.value }); picture.setGuess(guess.valueAsNumber); };
+  guess.addEventListener("input", showGuess);
+  showGuess();
+  $("guess-show").addEventListener("click", () => {
+    $("guess-real").textContent = t("story.of100", { n: today.green });
+    $("guess-comment").textContent = `${t("story.said", { n: guess.value })} ${guessComment(guess.valueAsNumber, today.green)}`;
+    $("guess-ask").hidden = true;
+    box.querySelector("[data-wait]")?.removeAttribute("data-wait");   // "Continue" may show now
+    $("guess-answer").hidden = false;
+    $("guess-answer").focus({ preventScroll: true });   // the button is gone: keep the keyboard's place
+    picture.reveal();
+  });
+
+  // The look ahead, starting at today's pace
+  const speed = /** @type {HTMLInputElement} */ ($("pace"));
+  speed.value = String(pace);
+  const showPace = () => {
+    const n = speed.valueAsNumber, result = paceResult(n, pace, today.green, last);
+    $("pace-out").textContent = t("story.perYear", { n });
+    $("pace-result").dataset.tone = result.tone;
+    $("pace-title").textContent = `${result.icon} ${result.title}`;
+    $("pace-text").textContent = result.text ?? "";
+    picture.setPace(n);
+  };
+  speed.addEventListener("input", showPace);
+  showPace();
+
+  box.hidden = false;
+  $("story-jump").hidden = false;
+  const { begin } = C.startStory(box.querySelector(".story"), picture.show);
+  $("story-jump").addEventListener("click", begin);
+});
+
 // ---- Boot and source switching -----------------------------------------------------------
 /** @param {SourceKey} key */
 function applyLabels(key) {
@@ -322,6 +388,7 @@ async function show(key) {
     render(data, cap, k);
     $("fetched-at").textContent = fetchedAt.toLocaleString(C.locale());
     C.setState("ready");
+    startStory().catch((err) => console.error("The story is unavailable:", err));   // the clock works without it
   } catch (err) {
     if (current !== k) return;
     console.error(err);
