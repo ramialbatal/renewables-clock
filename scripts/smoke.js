@@ -141,6 +141,7 @@ for (const { query, hash, lang } of runs) {
     }
     if (!await page.evaluate(() => document.documentElement.classList.contains("numbers"))) failures.push(`${name}: "All the numbers" did not open`);
     // The numbers page says there is more below, and the button leaves once the countries are on the screen.
+    await page.waitForTimeout(400);   // the button hides at once if the countries already show
     if (await coverNext.isVisible()) {
       await coverNext.click();
       await page.waitForTimeout(1200);

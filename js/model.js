@@ -112,6 +112,8 @@ export function capacityModel(series, goal, target) {
   return {
     p, baseVal, goal: goalGw, needed,
     multiple,
+    /** Official years, as [year, GW] @type {[number, number][]} */
+    history: p.years.map((y) => [y, series[y]]),
     // compared as displayed (growth and needed are shown as percentages with 1 decimal)
     /** @type {GoalVerdict} */
     verdict: done ? { cls: "ok", key: "tripled", text: t("goal.tripled") } : verdict(shown(p.growth * 100, 1), shown(needed * 100, 1)),

@@ -26,6 +26,9 @@ live widget (the answer and the counter), in the language and view you have open
 The page opens as slides: a cover with the answer and the live number, the story, then "All the numbers" (goal, countries
 and method). clock-core's `startDeck` and `startStory` run them.
 
+The small picture on the cover compares two lines: the world's renewable capacity since 2015 (now estimated), and the
+steady growth from 2022 that would triple it by 2030 (`capacity` in `js/config.js`).
+
 "The story in 100 light bulbs" explains the *All* view in six short steps (`js/story.js`, one slide each). Each bulb is 1% of the world's electricity, and the same 100 bulbs stay in view while their colours change:
 a quiz (how many are renewable?), what lights the others, the change since 2000, a country where most are already green,
 and a slider to see when all 100 could be. The bulbs are whole numbers that always add up to 100 (`bulbs` in `js/model.js`).

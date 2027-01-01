@@ -131,6 +131,24 @@ let goalTick = null;                   // set once capacity data arrives
 let worldCap = null;                   // world tripling-goal model, once capacity data arrives
 
 /**
+ * The picture in the answer. All renewables: capacity and the path to triple it. One source: the power it makes.
+ * Capacity is counted at the end of each year, so "now" sits one year back.
+ * @param {SourceKey} srcKey @param {ReturnType<typeof generationEntry>} world
+ */
+function answerChart(srcKey, world) {
+  const K = CFG.capacity, from = CFG.chartFrom;
+  if (srcKey === "all") {
+    const m = worldCap;
+    if (!m) return "";
+    const steps = Array.from({ length: K.targetYear - K.base + 1 }, (_, i) => K.base + i);
+    return C.promiseChart({ from, to: K.targetYear, now: YEAR,
+      real: [...m.history.filter(([y]) => y >= from && y < YEAR - 1), [YEAR - 1, m.now(YEAR)]], promise: steps.map((y) => [y, m.path(y + 1)]) });
+  }
+  const years = world.years.filter((y) => y >= from);
+  return C.promiseChart({ from, to: years[years.length - 1], real: years.map((y) => [y, world.series[y]]) });
+}
+
+/**
  * The answer at the top and the traffic-light cards, for the current view.
  * @param {SourceKey} srcKey @param {ReturnType<typeof generationEntry>} world
  */
@@ -138,7 +156,7 @@ function renderStanding(srcKey, world) {
   const K = CFG.capacity;
   C.showAnswer(srcKey === "all"
     ? allHeadline(worldCap?.verdict.key ?? null, world.growth, K.targetYear)
-    : sourceHeadline(srcKey, world.growth));
+    : sourceHeadline(srcKey, world.growth), answerChart(srcKey, world));
   const cards = [];
   if (worldCap) {
     const pctOfGoal = (worldCap.now(C.tYears()) / K.target) * 100;
