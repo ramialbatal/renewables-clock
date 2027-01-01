@@ -23,13 +23,13 @@ test("sourceHeadline: booming, growing, flat or falling, as displayed", () => {
   assert.equal(sourceHeadline("hydro", -0.02).title, "Hydro power is falling");
 });
 
-test("goalStatus explains how far along and how fast", () => {
-  const m = goalStatus("close", 53.3, 0.155, 0.164);
+test("goalStatus: the promise, and whether we go fast enough to keep it", () => {
+  const m = goalStatus("close", 0.155, 0.164, 2030);
   assert.equal(m.tone, "warn");
-  assert.equal(m.title, "Almost there");
-  assert.equal(m.text, "53% of the way there. Growing 15.5% a year; needs 16.4%.");
-  assert.equal(goalStatus("tripled", 101, 0.1, 0).title, "Goal reached");
-  assert.equal(goalStatus("backwards", 40, -0.01, 0.2).tone, "bad");
+  assert.equal(m.title, "A little too slow");
+  assert.equal(m.text, "In 2023, countries promised to triple clean power by 2030. It is growing 15.5% a year and needs 16.4%.");
+  assert.equal(goalStatus("tripled", 0.1, 0, 2030).title, "Goal reached");
+  assert.equal(goalStatus("backwards", -0.01, 0.2, 2030).tone, "bad");
 });
 
 test("shareStatus compares the share as displayed with the first year", () => {

@@ -142,14 +142,17 @@ function renderStanding(srcKey, world) {
   const cards = [];
   if (worldCap) {
     const pctOfGoal = (worldCap.now(C.tYears()) / K.target) * 100;
-    cards.push(C.statusCard({ label: t("a.goalLabel", { year: K.targetYear }), pct: pctOfGoal,
+    cards.push(C.statusCard({ label: t("a.goalLabel", { pct: pct(pctOfGoal, 0) }), pct: pctOfGoal,
       barLabel: t("a.ofGoal", { pct: pct(pctOfGoal, 0) }),
-      msg: goalStatus(worldCap.verdict.key, pctOfGoal, worldCap.p.growth, worldCap.needed) }));
+      msg: goalStatus(worldCap.verdict.key, worldCap.p.growth, worldCap.needed, K.targetYear) }));
   }
-  cards.push(C.statusCard({ label: upFirst(t("a.shareOf", { power: t(`msg.power.${srcKey}`) })), pct: world.share,
-    msg: shareStatus(world.share, world.shareSeries[world.years[0]], world.years[0]) }));
-  // In a single-source view the answer already says whether it is growing, so the third card is only for "All".
-  if (srcKey === "all") cards.push(C.statusCard({ label: t("a.growingYet"), msg: sourceHeadline("clean", world.growth) }));
+  // In the "All" view the story already tells the share and the growth, so only the goal is left to say.
+  const goalOnly = srcKey === "all" && !!worldCap;
+  if (!goalOnly) {
+    cards.push(C.statusCard({ label: upFirst(t("a.shareOf", { power: t(`msg.power.${srcKey}`) })), pct: world.share,
+      msg: shareStatus(world.share, world.shareSeries[world.years[0]], world.years[0]) }));
+  }
+  $("standing-title").textContent = t(goalOnly ? "a.promise" : "a.standing");
   $("status-cards").innerHTML = cards.join("");
 }
 
