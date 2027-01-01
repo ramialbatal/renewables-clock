@@ -1,6 +1,6 @@
 // End-to-end smoke test: serves this repository locally, opens the page in headless Chromium at desktop
 // and phone width, and checks that real data loads, counters tick, verdicts show, the header picture paints,
-// the scroll story works, nothing scrolls sideways, no em or en dashes reach the page, and no errors or warnings appear in the console.
+// the story works, nothing scrolls sideways, no em or en dashes reach the page, and no errors or warnings appear in the console.
 // Settings come from the "smoke" field in package.json.
 //
 //   npm run smoke                        uses the pinned clock-core release from jsDelivr
@@ -90,34 +90,44 @@ for (const { query, hash, lang } of runs) {
       return !!px && px[3] > 0;
     });
     if (!painted) failures.push(`${name}: the header picture (canvas.scene) did not paint`);
-    // The scroll story, if this view has one: every step takes its turn, its picture paints, the guess gets an answer.
-    for (const step of await page.locator("[data-step]:visible").all()) {
-      const id = await step.getAttribute("data-step");
-      await step.evaluate((el) => {
-        const pic = /** @type {HTMLElement} */ (document.querySelector(".story-picture")), box = /** @type {HTMLElement} */ (pic.parentElement);
-        const covered = pic.offsetWidth > box.clientWidth * 0.8 ? pic.offsetHeight : 0;   // on phones the picture is on top
-        scrollTo(0, el.getBoundingClientRect().top + scrollY - covered - 10);
-      });
-      try { await page.waitForFunction((n) => document.querySelector("[data-step].on")?.getAttribute("data-step") === n, id, { timeout: 5000 }); }
-      catch { failures.push(`${name}: story step "${id}" never became the current one`); }
-    }
-    if (await page.locator("#guess-show:visible").count()) {
-      await page.click("#guess-show");
-      if (!(await page.locator("#guess-real").innerText()).trim()) failures.push(`${name}: the story's guess has no answer`);
-      const drawn = await page.evaluate(() => {
+    // The story, if this view has one: a presentation where "Next" never moves, every step fits without scrolling,
+    // the quiz gets an answer, "Back" goes back, and "Done" closes it.
+    if (await page.locator("#story-jump:visible").count()) {
+      await page.click("#story-jump");
+      const next = page.locator(".story-next"), total = await page.locator("[data-step]:not([hidden])").count();
+      const look = () => page.evaluate(() => {
+        const dlg = /** @type {HTMLElement} */ (document.querySelector("#story"));
+        const on = /** @type {HTMLElement} */ (document.querySelector("[data-step].on")), b = /** @type {HTMLElement} */ (document.querySelector(".story-next")).getBoundingClientRect();
         const c = /** @type {HTMLCanvasElement} */ (document.querySelector(".story-picture canvas"));
-        return !!c.width && !!c.getContext("2d")?.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0);
+        const pixels = Object.assign(document.createElement("canvas"), { width: 60, height: 60 }).getContext("2d", { willReadFrequently: true });
+        if (c.width) pixels?.drawImage(c, 0, 0, 60, 60);   // a small copy, so reading it does not slow the real one
+        return { id: on.dataset.step, wait: "wait" in on.dataset, over: dlg.scrollHeight - dlg.clientHeight, right: Math.round(b.right), left: Math.round(b.left), bottom: Math.round(b.bottom), high: innerHeight,
+          drawn: !!c.width && !!pixels?.getImageData(0, 0, 60, 60).data.some((v) => v > 0), text: on.innerText };
       });
-      if (!drawn) failures.push(`${name}: the story's picture did not paint`);
-      await page.click('[data-step="guess"] .story-next');
-      try {   // it must land with the next step's title in view, not hidden under the picture
-        await page.waitForFunction(() => {
-          const next = /** @type {HTMLElement} */ (document.querySelector('[data-step="guess"]')?.nextElementSibling);
-          const top = next.getBoundingClientRect().top, pic = /** @type {HTMLElement} */ (document.querySelector(".story-picture")).getBoundingClientRect();
-          return next.classList.contains("on") && document.activeElement === next && (pic.width < innerWidth * 0.8 || Math.abs(top - pic.bottom) < 3);
-        }, null, { timeout: 5000 });
+      let bottom = 0;
+      for (let i = 0; i < total; i++) {
+        await page.waitForTimeout(400);
+        let s = await look();
+        const fits = () => { if (s.over > 1) failures.push(`${name}: story step "${s.id}" needs ${s.over}px of scrolling`); };
+        fits();
+        bottom ||= s.bottom;
+        if (s.bottom !== bottom || s.bottom > s.high) failures.push(`${name}: the story's Next button moved on step "${s.id}"`);
+        if (!s.drawn) failures.push(`${name}: the story's picture did not paint on step "${s.id}"`);
+        if (DASH.test(s.text)) failures.push(`${name}: em or en dash in story step "${s.id}"`);
+        if (s.wait) {
+          await next.click();
+          s = await look();
+          fits();
+          if (s.wait || !(await page.locator("#guess-answer p").first().innerText()).trim()) failures.push(`${name}: the story's quiz has no answer`);
+        }
+        if (i === 1) {
+          await page.click(".story-back");
+          if ((await look()).id === s.id) failures.push(`${name}: the story's Back button does not go back`);
+          await next.click();
+        }
+        await next.click();
       }
-      catch { failures.push(`${name}: the story's Continue button does not move on`); }
+      if (await page.locator("#story").isVisible()) failures.push(`${name}: the story did not close after its last step`);
     }
     const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
     if (scrollW > Number(w)) failures.push(`${name}: page is ${scrollW}px wide (horizontal scroll)`);

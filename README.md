@@ -23,7 +23,7 @@ live widget (the answer and the counter), in the language and view you have open
 
 ## The story
 
-"The story in 100 light bulbs" explains the *All* view in six short steps (`js/story.js`, scrolling by clock-core's
+"The story in 100 light bulbs" explains the *All* view in six short steps (`js/story.js`, shown as a presentation by clock-core's
 `startStory`). Each bulb is 1% of the world's electricity, and the same 100 bulbs stay in view while their colours change:
 a quiz (how many are renewable?), what lights the others, the change since 2000, a country where most are already green,
 and a slider to see when all 100 could be. The bulbs are whole numbers that always add up to 100 (`bulbs` in `js/model.js`).

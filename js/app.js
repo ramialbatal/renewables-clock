@@ -319,15 +319,13 @@ const startStory = C.once(async () => {
   const showGuess = () => { $("guess-out").textContent = t("story.of100", { n: guess.value }); picture.setGuess(guess.valueAsNumber); };
   guess.addEventListener("input", showGuess);
   showGuess();
-  $("guess-show").addEventListener("click", () => {
+  const check = () => {
     $("guess-real").textContent = t("story.of100", { n: today.green });
     $("guess-comment").textContent = `${t("story.said", { n: guess.value })} ${guessComment(guess.valueAsNumber, today.green)}`;
     $("guess-ask").hidden = true;
-    box.querySelector("[data-wait]")?.removeAttribute("data-wait");   // "Continue" may show now
     $("guess-answer").hidden = false;
-    $("guess-answer").focus({ preventScroll: true });   // the button is gone: keep the keyboard's place
     picture.reveal();
-  });
+  };
 
   // The look ahead, starting at today's pace
   const speed = /** @type {HTMLInputElement} */ ($("pace"));
@@ -343,10 +341,8 @@ const startStory = C.once(async () => {
   speed.addEventListener("input", showPace);
   showPace();
 
-  box.hidden = false;
+  $("story-jump").addEventListener("click", C.startStory(box, picture.show, check).open);
   $("story-jump").hidden = false;
-  const { begin } = C.startStory(box.querySelector(".story"), picture.show);
-  $("story-jump").addEventListener("click", begin);
 });
 
 // ---- Boot and source switching -----------------------------------------------------------

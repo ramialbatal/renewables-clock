@@ -175,9 +175,10 @@ export function storyPicture(picture, { green, today, first, last, example }) {
     w = canvas.clientWidth; h = canvas.clientHeight;
     dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    if (!w || !h) return;   // hidden: a single source's view
+    if (!w || !h) return;   // the story is closed
     L = layoutBulbs(100, w, h);
     paint();   // at once: resizing a canvas clears it
+    if (!frame) frame = requestAnimationFrame(tick);   // and carry on with any change still waiting
   }).observe(canvas);
   aim();
 

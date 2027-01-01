@@ -72,10 +72,10 @@
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
   <link rel="preconnect" href="https://api.ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@e6f7377dcf1d2374e28647513930d91fbc61432d/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f4ba6c208d47d663fbaf4558ea4a90d8c0423ce9/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@e6f7377dcf1d2374e28647513930d91fbc61432d/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f4ba6c208d47d663fbaf4558ea4a90d8c0423ce9/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -149,7 +149,7 @@
       <p class="unit" data-i18n="hero.unit">megawatt-hours · about <b id="world-rate">0</b> more every second</p>
       <p class="since" data-i18n="hero.since">+<b id="world-since">0</b> MWh since you opened this page</p>
       <p class="since" data-i18n="hero.homes">Every second, enough to power about <b data-homes></b> European homes for a year</p>
-      <button type="button" class="story-jump all-only" id="story-jump" hidden><span data-i18n="hero.story">See the story in one minute</span> <span aria-hidden="true">↓</span></button>
+      <button type="button" class="story-jump all-only" id="story-jump" hidden><span data-i18n="hero.story">See the story in one minute</span></button>
       <details class="more-info">
         <summary data-i18n="hero.more">More about this number</summary>
         <div class="progress" aria-hidden="true"><i id="world-bar"></i></div>
@@ -159,66 +159,6 @@
           That was <b id="world-share"></b> of the world's electricity, <span id="world-share-word">compared with</span>
           <b id="world-share-first"></b> in <span data-first></span>. A megawatt-hour (MWh) is roughly what an average European home uses in three months.</p>
       </details>
-    </section>
-
-    <!-- The story ("All" view only): the same 100 light bulbs in six short steps (js/story.js) -->
-    <section class="all-only" id="story" hidden aria-labelledby="story-title">
-      <h2 id="story-title" data-i18n="story.title">The story in 100 light bulbs</h2>
-      <div class="story">
-        <div class="story-picture" aria-hidden="true">
-          <p class="pic-caption"><b data-pic-num></b> <span data-pic-note></span></p>
-          <canvas></canvas>
-          <p class="pic-key"></p>
-        </div>
-        <div class="story-steps">
-          <div data-step="bulbs">
-            <h3 data-i18n="s1.h">Picture the world as 100 light bulbs</h3>
-            <p data-i18n="s1.p">Together, they are <b>all the electricity</b> the world makes: for homes, factories, trains and phones. And every bulb needs something to light it.</p>
-            <small data-i18n="s1.s">Each bulb is 1% of the world's electricity.</small>
-          </div>
-          <div data-step="guess" data-wait>
-            <p class="quiz-tag" data-i18n="s2.quiz">Quiz: what do you think?</p>
-            <h3 data-i18n="s2.h">How many run on renewable energy?</h3>
-            <div class="story-ask" id="guess-ask">
-              <p data-i18n="s2.p">That is energy that never runs out, like the sun, the wind and rivers. <b>Take a guess:</b> move the slider and watch the bulbs.</p>
-              <p class="story-big"><small data-i18n="s2.yours">Your guess:</small> <output id="guess-out" for="guess"></output></p>
-              <input id="guess" type="range" min="0" max="100" value="50" aria-label="Your guess, out of 100 bulbs" data-i18n-attr="aria-label:s2.aria">
-              <button type="button" id="guess-show" data-i18n="s2.show">Check my answer</button>
-            </div>
-            <div id="guess-answer" tabindex="-1" hidden>
-              <p class="story-big" id="guess-real"></p>
-              <p id="guess-comment"></p>
-              <small data-i18n="s2.s">In <span data-latest></span>, the latest year with official figures.</small>
-            </div>
-          </div>
-          <div data-step="others">
-            <h3 data-i18n="s3.h">So what lights the others?</h3>
-            <p data-i18n="s3.p">Mostly fire: <b><span data-bulbs-fuel></span> bulbs</b> run on coal, gas and oil. Burning them for electricity releases more CO₂ than anything else we do. That is why every green bulb counts.</p>
-            <small data-i18n="s3.s">Nuclear power lights <span data-bulbs-nuclear></span>. It releases very little CO₂, but it is not renewable.</small>
-          </div>
-          <div data-step="years">
-            <h3 data-i18n="s4.h">Are more bulbs turning green?</h3>
-            <p data-i18n="s4.p">Yes, and faster than before. There were <b data-bulbs-first></b> in <span data-story-first></span>, and still only <b data-bulbs-middle></b> in <span data-story-middle></span>. Then solar panels and wind turbines became much cheaper: in <span data-latest></span> there were <b data-bulbs-green></b>.</p>
-            <small data-i18n="s4.s">In <span data-story-first></span>, the sun and the wind lit almost none of the 100 bulbs. In <span data-latest></span>, they lit <span data-bulbs-sun-wind></span>.</small>
-          </div>
-          <div data-step="example">
-            <h3 data-i18n="s5.h">Could most of them be green?</h3>
-            <p data-i18n="s5.p">In Brazil, they already are. These are Brazil's 100 bulbs, and <b><span data-bulbs-example></span> are green</b>: lit by its big rivers and, more and more, by the wind and the sun.</p>
-            <small data-i18n="s5.s">Not every country has rivers like these, but every country has sun and wind.</small>
-          </div>
-          <div data-step="ahead">
-            <h3 data-i18n="s6.h">When will all 100 be green?</h3>
-            <p data-i18n="s6.p">Back to the whole world. In <span data-latest></span>, about <b><span data-bulbs-pace></span> more</b> turned green. Your turn: how many should turn green <b>every year</b>?</p>
-            <p class="story-big"><output id="pace-out" for="pace"></output></p>
-            <input id="pace" type="range" min="0" max="10" value="2" aria-label="Bulbs that turn green every year" data-i18n-attr="aria-label:s6.aria">
-            <div class="status-card" id="pace-result" aria-live="polite">
-              <p class="sc-title" id="pace-title"></p>
-              <p class="sc-text" id="pace-text"></p>
-            </div>
-            <small data-i18n="s6.s">Nuclear power releases very little CO₂ too, so electricity can be clean before all 100 bulbs are green.</small>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- 3. The goal, and in a single source's view its share of electricity (the story covers that in "All") -->
@@ -338,6 +278,63 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
         IEA World Energy Outlook.</p>
 
       <button type="button" class="done" data-close-help data-i18n="help.done">Got it</button>
+    </div>
+  </dialog>
+
+  <!-- The story ("All" view only): the same 100 light bulbs in six short steps (js/story.js) -->
+  <dialog class="story" id="story" aria-labelledby="story-title">
+    <header class="story-head"><h2 id="story-title" data-i18n="story.title">The story in 100 light bulbs</h2></header>
+    <div class="story-picture" aria-hidden="true">
+      <p class="pic-caption"><b data-pic-num></b> <span data-pic-note></span></p>
+      <canvas></canvas>
+      <p class="pic-key"></p>
+    </div>
+    <div class="story-steps">
+      <div data-step="bulbs">
+        <h3 data-i18n="s1.h">Picture the world as 100 light bulbs</h3>
+        <p data-i18n="s1.p">Together, they are <b>all the electricity</b> the world makes: for homes, factories, trains and phones. And every bulb needs something to light it.</p>
+        <small data-i18n="s1.s">Each bulb is 1% of the world's electricity.</small>
+      </div>
+      <div data-step="guess" data-wait data-check="Check my answer" data-i18n-attr="data-check:s2.show">
+        <p class="quiz-tag" data-i18n="s2.quiz">Quiz: what do you think?</p>
+        <h3 data-i18n="s2.h">How many run on renewable energy?</h3>
+        <div class="story-ask" id="guess-ask">
+          <p data-i18n="s2.p">That is energy that never runs out, like the sun, the wind and rivers. <b>Take a guess:</b> move the slider and watch the bulbs.</p>
+          <p class="story-big"><small data-i18n="s2.yours">Your guess:</small> <output id="guess-out" for="guess"></output></p>
+          <input id="guess" type="range" min="0" max="100" value="50" aria-label="Your guess, out of 100 bulbs" data-i18n-attr="aria-label:s2.aria">
+        </div>
+        <div id="guess-answer" hidden>
+          <p class="story-big" id="guess-real"></p>
+          <p id="guess-comment"></p>
+          <small data-i18n="s2.s">In <span data-latest></span>, the latest year with official figures.</small>
+        </div>
+      </div>
+      <div data-step="others">
+        <h3 data-i18n="s3.h">So what lights the others?</h3>
+        <p data-i18n="s3.p">Mostly fire: <b><span data-bulbs-fuel></span> bulbs</b> run on coal, gas and oil. Burning them for electricity releases more CO₂ than anything else we do. That is why every green bulb counts.</p>
+        <small data-i18n="s3.s">Nuclear power lights <span data-bulbs-nuclear></span>. It releases very little CO₂, but it is not renewable.</small>
+      </div>
+      <div data-step="years">
+        <h3 data-i18n="s4.h">Are more bulbs turning green?</h3>
+        <p data-i18n="s4.p">Yes, and faster than before. There were <b data-bulbs-first></b> in <span data-story-first></span>, and still only <b data-bulbs-middle></b> in <span data-story-middle></span>. Then solar panels and wind turbines became much cheaper: in <span data-latest></span> there were <b data-bulbs-green></b>.</p>
+        <small data-i18n="s4.s">In <span data-story-first></span>, the sun and the wind lit almost none of the 100 bulbs. In <span data-latest></span>, they lit <span data-bulbs-sun-wind></span>.</small>
+      </div>
+      <div data-step="example">
+        <h3 data-i18n="s5.h">Could most of them be green?</h3>
+        <p data-i18n="s5.p">In Brazil, they already are. These are Brazil's 100 bulbs, and <b><span data-bulbs-example></span> are green</b>: lit by its big rivers and, more and more, by the wind and the sun.</p>
+        <small data-i18n="s5.s">Not every country has rivers like these, but every country has sun and wind.</small>
+      </div>
+      <div data-step="ahead">
+        <h3 data-i18n="s6.h">When will all 100 be green?</h3>
+        <p data-i18n="s6.p">Across the world, about <b><span data-bulbs-pace></span> more</b> turned green in <span data-latest></span>. Move the slider: how many <b>every year</b>?</p>
+        <p class="story-big"><output id="pace-out" for="pace"></output></p>
+        <input id="pace" type="range" min="0" max="10" value="2" aria-label="Bulbs that turn green every year" data-i18n-attr="aria-label:s6.aria">
+        <div class="status-card" id="pace-result" aria-live="polite">
+          <p class="sc-title" id="pace-title"></p>
+          <p class="sc-text" id="pace-text"></p>
+        </div>
+        <small class="story-extra" data-i18n="s6.s">Nuclear power releases very little CO₂ too, so electricity can be clean before all 100 bulbs are green.</small>
+      </div>
     </div>
   </dialog>
 
