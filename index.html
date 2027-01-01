@@ -322,12 +322,13 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
       <div data-step="ahead">
         <h3 data-i18n="s6.h">When will all 100 be green?</h3>
         <p data-i18n="s6.p">Across the world, about <b><span data-bulbs-pace></span> more</b> turned green in <span data-latest></span>. Move the slider: how many <b>every year</b>?</p>
-        <p class="story-big"><output id="pace-out" for="pace"></output></p>
-        <input id="pace" type="range" min="0" max="10" value="2" aria-label="Bulbs that turn green every year" data-i18n-attr="aria-label:s6.aria">
+        <!-- Above the slider: a hand on the slider hides what is under it -->
         <div class="status-card" id="pace-result" aria-live="polite">
           <p class="sc-title" id="pace-title"></p>
           <p class="sc-text" id="pace-text"></p>
         </div>
+        <p class="story-big"><output id="pace-out" for="pace"></output></p>
+        <input id="pace" type="range" min="0" max="10" value="2" aria-label="Bulbs that turn green every year" data-i18n-attr="aria-label:s6.aria">
         <p class="sure"><button type="button" class="link-btn" data-open-sources aria-haspopup="dialog" data-i18n="from.open">Where do these numbers come from?</button></p>
         <small class="story-extra" data-i18n="s6.s">Nuclear power releases very little CO₂ too, so electricity can be clean before all 100 bulbs are green.</small>
       </div>
