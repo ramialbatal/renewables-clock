@@ -140,6 +140,13 @@ for (const { query, hash, lang } of runs) {
       if (await page.locator("#story").isVisible()) failures.push(`${name}: the story did not close after its last step`);
     }
     if (!await page.evaluate(() => document.documentElement.classList.contains("numbers"))) failures.push(`${name}: "All the numbers" did not open`);
+    // The numbers page says there is more below, and the button leaves once the countries are on the screen.
+    if (await coverNext.isVisible()) {
+      await coverNext.click();
+      await page.waitForTimeout(1200);
+      const top = await page.evaluate(() => document.getElementById("countries-title")?.getBoundingClientRect().top ?? 9999);
+      if (top < 0 || top > Number(h) * 0.65 || await coverNext.isVisible()) failures.push(`${name}: "See the countries" did not lead to the countries (${Math.round(top)}px)`);
+    } else if (await page.evaluate(() => (document.getElementById("countries-title")?.getBoundingClientRect().top ?? 9999) > innerHeight * 0.7)) failures.push(`${name}: nothing says that the countries are below`);
     const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
     if (scrollW > Number(w)) failures.push(`${name}: page is ${scrollW}px wide (horizontal scroll)`);
     const text = await page.evaluate(() => document.title + "\n" + document.body.innerText);

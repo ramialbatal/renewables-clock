@@ -412,7 +412,8 @@ C.wireActions(actions);
 const scene = C.startScene(document.querySelector("canvas.scene"), renewablesScene(() => document.body.dataset.src),
   { groundAt: document.querySelector("header.top") });
 C.wireHelp();
-const deck = C.startDeck(() => document.body.dataset.src === "all" ? async () => (await startStory()).open() : null);
+const deck = C.startDeck(() => document.body.dataset.src === "all" ? async () => (await startStory()).open() : null,
+  $("countries-title"));
 C.fill("year", YEAR);
 C.fill("source", CFG.source);
 C.fill("cap-source", CFG.capacity.source);
