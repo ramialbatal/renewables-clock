@@ -20,24 +20,14 @@ body[data-src="hydro"] { --accent: #4f8dff; --accent-2: #9fc0ff; --tint: #121b33
   .gas-bar { gap: 6px; }
 }
 
-/* The story: the 100 bulbs' caption and key, the jump button, the quiz and the result of the look ahead */
+/* The story: the 100 bulbs' caption and key, the quiz and the result of the look ahead */
 body:not([data-src="all"]) .all-only { display: none; }
-#story { margin: 0 0 40px; }
-#story > h2 { margin: 0 0 12px; }
-.story-jump { margin-top: 16px; }
-html[data-embed] .story-jump { display: none; }
-.pic-caption { margin: 0 0 10px; color: var(--muted); }
-.pic-caption b { font-size: 2rem; line-height: 1; color: var(--accent-2); font-variant-numeric: tabular-nums; }
-.pic-key { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 14px; height: 3em; margin: 10px 0 0; font-size: .85rem; line-height: 1.5; color: var(--muted); }   /* always two lines, so the bulbs never move */
+.pic-caption { margin: 0 0 6px; color: var(--muted); }
+.pic-caption b { font-size: 1.5rem; line-height: 1; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+.pic-key { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 10px; height: 3em; margin: 6px 0 0; font-size: .78rem; line-height: 1.5; color: var(--muted); }   /* always two lines, so the bulbs never move */
 .pic-key i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 50%; }
-.story-steps .quiz-tag { align-self: flex-start; margin: 0 0 8px; padding: 3px 12px; border-radius: 99px; background: var(--accent-2); color: var(--on-accent); font-size: .88rem; font-weight: 700; }
-#pace-result { margin: 12px 0 16px; }
-.story-steps #pace-title { margin: 0 0 6px; font-size: clamp(1rem, 4.8vw, 1.3rem); color: var(--text); }
+.story-steps .quiz-tag { align-self: flex-start; margin: 0 0 6px; padding: 3px 12px; border-radius: 99px; background: var(--accent-2); color: var(--on-accent); font-size: .88rem; font-weight: 700; }
+#pace-result { margin: 8px 0 10px; }
+.story-steps #pace-title { margin: 0 0 2px; font-size: clamp(1rem, 4.8vw, 1.3rem); color: var(--text); }
 .story-steps #pace-text { margin: 0; }
-/* Small tablets: the column is narrow, keep the result on one line */
-@media (min-width: 761px) and (max-width: 1000px) { .story-steps #pace-title { font-size: .95rem; } }
-@media (max-width: 760px) {
-  .pic-caption { margin-bottom: 6px; }
-  .pic-caption b { font-size: 1.5rem; }
-  .pic-key { margin-top: 6px; }
-}
+@media (max-height: 700px) { .pic-key { height: auto; min-height: 1.5em; } }   /* short screens: the bulbs need the room */

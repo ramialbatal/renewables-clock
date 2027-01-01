@@ -193,7 +193,6 @@ export default {
   "story.said": "Dijiste {n}.",
   "story.perYear": "+{n} cada año",
   "hero.homes": "Cada segundo, suficiente para unos <b data-homes></b> hogares europeos durante un año",
-  "hero.story": "Ver la historia en un minuto",
   "story.title": "La historia en 100 bombillas",
   "s1.h": "Imagina el mundo como 100 bombillas",
   "s1.p": "Juntas son <b>toda la electricidad</b> que produce el mundo: para hogares, fábricas, trenes y teléfonos. Y cada bombilla necesita una energía que la encienda.",
@@ -215,7 +214,7 @@ export default {
   "s5.p": "En Brasil ya lo son. Estas son las 100 bombillas de Brasil, y <b><span data-bulbs-example></span> son verdes</b>: gracias a sus grandes ríos y, cada vez más, al viento y al sol.",
   "s5.s": "No todos los países tienen ríos así, pero todos tienen sol y viento.",
   "s6.h": "¿Cuándo serán verdes las 100?",
-  "s6.p": "Volvamos al mundo entero. En <span data-latest></span>, unas <b><span data-bulbs-pace></span> más</b> pasaron a ser verdes. Te toca: ¿cuántas deberían hacerlo <b>cada año</b>?",
+  "s6.p": "En el mundo, unas <b><span data-bulbs-pace></span> más</b> pasaron a ser verdes en <span data-latest></span>. Mueve el control: ¿cuántas <b>cada año</b>?",
   "s6.aria": "Bombillas que pasan a ser verdes cada año",
   "s6.s": "La energía nuclear también emite muy poco CO₂, así que la electricidad puede ser limpia antes de que las 100 bombillas sean verdes.",
   "m.story": "<strong>Cómo funciona la historia:</strong> cada bombilla es el 1% de la electricidad mundial del último año oficial, redondeado a bombillas enteras. El último paso añade después el mismo número de bombillas cada año. El «ritmo actual» es el cambio entre los dos últimos años oficiales. El avance real no será tan regular, y el mundo usa más electricidad cada año, así que cada bombilla nueva necesita más energía que la anterior."
