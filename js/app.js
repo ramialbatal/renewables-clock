@@ -351,8 +351,10 @@ const startStory = C.once(async () => {
   // The look ahead, starting at today's pace
   const speed = /** @type {HTMLInputElement} */ ($("pace"));
   speed.value = String(pace);
+  const resultFor = (/** @type {number} */ n) => paceResult(n, { green: today.green, year: last, pace, average, since: middle });
+  C.steadyCard($("pace-result"), Array.from({ length: Number(speed.max) + 1 }, (_, n) => resultFor(n)));
   const showPace = () => {
-    const n = speed.valueAsNumber, result = paceResult(n, { green: today.green, year: last, pace, average, since: middle });
+    const n = speed.valueAsNumber, result = resultFor(n);
     $("pace-out").textContent = t("story.perYear", { n });
     $("pace-result").dataset.tone = result.tone;
     $("pace-title").textContent = `${result.icon} ${result.title}`;

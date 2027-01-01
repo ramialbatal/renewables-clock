@@ -80,7 +80,7 @@ export default {
   // Country cards (app.js)
   "a.rest": "Rest of world",
   "a.partOf": "part of {name}",
-  "a.mwhIn": "MWh in {year}",
+  "a.mwhIn": "MWh so far in {year}",
   "a.shareTitle": "{pct} of its electricity",
   "a.shareIs": "{pct} of its electricity is {name}",
   "a.shareWorld": "{pct} of the world's {name} power",
@@ -121,7 +121,7 @@ export default {
   "msg.when.around": "around {year}",
   "msg.when.after": "after {year}",
   "msg.pace.never": "All 100 green: never",
-  "msg.pace.today": "That is the pace of {last}. At the average pace since {first}, it would be {when}.",
+  "msg.pace.today": "As in {last}. At the average pace since {first}: {when}.",
   "msg.pace.compare": "At the pace of {last}, it would be {when}.",
   "story.pic.all": "bulbs: all the world's electricity",
   "story.pic.guess": "green bulbs: your guess",

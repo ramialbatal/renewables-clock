@@ -64,7 +64,7 @@ test("guessComment: close, or fewer or more than the guess", () => {
 test("paceResult: when all bulbs are green, only as exact as it can be known", () => {
   const now = { green: 34, year: 2025, pace: 2, average: 1.08, since: 2015 };
   const at = (/** @type {number} */ n) => paceResult(n, now);
-  assert.deepEqual([at(2).tone, at(2).title, at(2).text], ["warn", "All 100 green around 2060", "That is the pace of 2025. At the average pace since 2015, it would be around 2090."]);
+  assert.deepEqual([at(2).tone, at(2).title, at(2).text], ["warn", "All 100 green around 2060", "As in 2025. At the average pace since 2015: around 2090."]);
   assert.deepEqual([at(4).tone, at(4).title, at(4).text], ["ok", "All 100 green around 2042", "At the pace of 2025, it would be around 2060."]);
   assert.deepEqual([at(0).tone, at(0).title], ["bad", "All 100 green: never"]);
   assert.equal(paceResult(0.5, now).title, "All 100 green after 2100");
