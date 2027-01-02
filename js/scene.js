@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Renewables Clock: the picture behind the top of the page. A warm sun over green hills, a lake, wind turbines
+ * Renewable Energy Tracker: the picture behind the top of the page. A warm sun over green hills, a lake, wind turbines
  * turning, solar panels catching the light and grass swaying in the breeze. The view on show gets a little more
  * attention: a brighter sun for solar, faster turbines for wind, a livelier lake for hydro. Drawn with a 2D canvas;
  * clock-core's startScene runs it (see app.js).

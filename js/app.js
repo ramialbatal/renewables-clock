@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Renewables Clock: loads the data, renders the page and runs the live counters.
+ * Renewable Energy Tracker: loads the data, renders the page and runs the live counters.
  * Calculations live in model.js (pure, tested); settings in config.js; the picture behind the header in scene.js.
  */
 import * as C from "clock-core";

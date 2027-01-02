@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Renewables Clock: the plain-language messages shown to visitors. Pure functions, unit tested.
+ * Renewable Energy Tracker: the plain-language messages shown to visitors. Pure functions, unit tested.
  * Each returns a clock-core Message (tone, icon, short title, one sentence). Keep them short and free of jargon;
  * numbers and method details belong behind "More". The words are in js/i18n/ (English in en.js).
  */

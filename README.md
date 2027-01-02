@@ -1,12 +1,12 @@
-# Renewables Clock
+# Renewable Energy Tracker
 
 ![Preview](img/og-image.png)
 
-**Live site: https://ramialbatal.github.io/renewables-clock/**
+**Live site: https://ramialbatal.github.io/renewable-energy-tracker/**
 
-A static, real-time clock estimating **renewable electricity** generated so far this year for the world and major economies.
+A live tracker estimating **renewable electricity** generated so far this year for the world and major economies.
 A switch at the top changes source: all renewables, solar, wind or hydro. `#solar`, `#wind` or `#hydro` in the URL opens that view directly.
-It is the companion to the [Emissions Clock](https://ramialbatal.github.io/emissions-clock/) and uses the same method.
+It is the companion to the [CO₂ Emissions Tracker](https://ramialbatal.github.io/co2-emissions-tracker/) and uses the same method.
 
 **Languages:** English, French, Spanish and Arabic. The globe at the top switches language; `?lang=fr`, `?lang=es` or
 `?lang=ar` opens one directly. Translations live in `js/i18n/`; corrections from native speakers are very welcome.
@@ -17,7 +17,7 @@ It is the companion to the [Emissions Clock](https://ramialbatal.github.io/emiss
 personal data). The link-preview picture (`img/og-image.png`) is refreshed every Monday by a GitHub Action
 (`npm run og-image`), so shared links show that week's answer and number.
 
-**On your own website:** the "Put this clock on your website" button at the bottom gives a one-line code for a small
+**On your own website:** the "Put this on your website" button at the bottom gives a one-line code for a small
 live widget (the answer and the counter), in the language and view you have open. The widget is the same page with
 `?embed=1`.
 
@@ -74,8 +74,8 @@ How the clocks are built, lessons learned and rules for new code: [developer not
 
 Ideas, fixes and new data sources are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Part of
 [AI for things that matter](https://ramialbatal.github.io/), alongside the
-[Emissions](https://github.com/ramialbatal/emissions-clock), [Renewables](https://github.com/ramialbatal/renewables-clock)
-and [Jobs](https://github.com/ramialbatal/jobs-clock) clocks.
+[Emissions](https://github.com/ramialbatal/co2-emissions-tracker), [Renewables](https://github.com/ramialbatal/renewable-energy-tracker)
+and [Unemployment](https://github.com/ramialbatal/unemployment-tracker).
 
 ## Licence
 

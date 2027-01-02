@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.title">Live Renewable Energy Clock: World and Countries in Real Time</title>
-  <meta name="description" data-i18n-attr="content:meta.description" content="Watch the world's renewable electricity grow second by second. A live clock of solar, wind and hydro power for the world, China, the US, India, the EU and other major economies, based on official annual data from Ember and the Energy Institute.">
+  <title data-i18n="meta.title">Renewable Energy Tracker: Is It Growing Fast Enough?</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Watch the world's renewable electricity grow second by second. A live tracker of solar, wind and hydro power for the world, China, the US, India, the EU and other major economies, based on official annual data from Ember and the Energy Institute.">
   <!-- Languages: English at the plain address, the others with ?lang=. The script below picks the language before
        the first paint (?lang=, then the visitor's last choice, then the browser), sets <html lang dir>, points the
        canonical address at that language, and hides the page until the translation is in (clock-core translatePage). -->
-  <link rel="canonical" href="https://ramialbatal.github.io/renewables-clock/">
-  <link rel="alternate" hreflang="en" href="https://ramialbatal.github.io/renewables-clock/">
-  <link rel="alternate" hreflang="fr" href="https://ramialbatal.github.io/renewables-clock/?lang=fr">
-  <link rel="alternate" hreflang="es" href="https://ramialbatal.github.io/renewables-clock/?lang=es">
-  <link rel="alternate" hreflang="ar" href="https://ramialbatal.github.io/renewables-clock/?lang=ar">
-  <link rel="alternate" hreflang="x-default" href="https://ramialbatal.github.io/renewables-clock/">
+  <link rel="canonical" href="https://ramialbatal.github.io/renewable-energy-tracker/">
+  <link rel="alternate" hreflang="en" href="https://ramialbatal.github.io/renewable-energy-tracker/">
+  <link rel="alternate" hreflang="fr" href="https://ramialbatal.github.io/renewable-energy-tracker/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://ramialbatal.github.io/renewable-energy-tracker/?lang=es">
+  <link rel="alternate" hreflang="ar" href="https://ramialbatal.github.io/renewable-energy-tracker/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://ramialbatal.github.io/renewable-energy-tracker/">
   <script>
     (function () {
       var ok = ["en", "fr", "es", "ar"], q = new URLSearchParams(location.search), saved = null, h = document.documentElement;
@@ -39,25 +39,25 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI for things that matter">
-  <meta property="og:title" content="Live Renewable Energy Clock">
+  <meta property="og:title" content="Renewable Energy Tracker: Is It Growing Fast Enough?">
   <meta property="og:description" content="Solar, wind and hydro electricity for the world and major economies, ticking in real time from official annual data.">
-  <meta property="og:url" content="https://ramialbatal.github.io/renewables-clock/">
-  <meta property="og:image" content="https://ramialbatal.github.io/renewables-clock/img/og-image.png">
+  <meta property="og:url" content="https://ramialbatal.github.io/renewable-energy-tracker/">
+  <meta property="og:image" content="https://ramialbatal.github.io/renewable-energy-tracker/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Live Renewable Energy Clock">
+  <meta name="twitter:title" content="Renewable Energy Tracker: Is It Growing Fast Enough?">
   <meta name="twitter:description" content="Solar, wind and hydro electricity for the world and major economies, ticking in real time from official annual data.">
-  <meta name="twitter:image" content="https://ramialbatal.github.io/renewables-clock/img/og-image.png">
+  <meta name="twitter:image" content="https://ramialbatal.github.io/renewable-energy-tracker/img/og-image.png">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Renewables Clock",
-    "alternateName": "Live Renewable Energy Clock",
-    "url": "https://ramialbatal.github.io/renewables-clock/",
-    "description": "A real-time clock estimating renewable electricity generated so far this year (solar, wind, hydro and other renewables) for the world and major economies, projected from official annual data.",
+    "name": "Renewable Energy Tracker",
+    "alternateName": "Renewables Clock",
+    "url": "https://ramialbatal.github.io/renewable-energy-tracker/",
+    "description": "A live tracker estimating renewable electricity generated so far this year (solar, wind, hydro and other renewables) for the world and major economies, projected from official annual data.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Any (web browser)",
     "isAccessibleForFree": true,
@@ -72,10 +72,10 @@
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
   <link rel="preconnect" href="https://api.ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@307f69335484358a03b9143b91285fb4f21298e4/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f81a2034f3ee78049fa1c356f71df08e03261ed7/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@307f69335484358a03b9143b91285fb4f21298e4/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f81a2034f3ee78049fa1c356f71df08e03261ed7/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -97,7 +97,7 @@
   <canvas class="scene" aria-hidden="true"></canvas>
   <header class="top">
     <div class="wrap">
-      <h1 data-i18n="h.title"><span data-src-label>Renewable</span> Energy Clock</h1>
+      <h1 data-i18n="h.title"><span data-src-label>Renewable</span> Energy Tracker</h1>
       <p class="sub" data-i18n="h.sub">How much renewable electricity the world makes, live, and whether it is growing fast enough</p>
       <div class="gas-bar">
         <div class="gas-switch" role="group" aria-label="Choose energy source" data-i18n-attr="aria-label:h.switch">
@@ -115,7 +115,7 @@
 
   <noscript>
     <div class="status">
-      <p><strong>This live clock needs JavaScript.</strong></p>
+      <p><strong>This live tracker needs JavaScript.</strong></p>
       <p class="hint">It estimates renewable electricity generated so far this year (solar, wind, hydro and other
         renewables) for the world and major economies by projecting the latest official annual figures from Ember and
         the Energy Institute and spreading them evenly over the year.</p>
@@ -260,7 +260,7 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
         that comes from the sun, the wind or water instead of coal avoids roughly <b>a tonne of CO₂</b> (about half that
         when it replaces gas).</p>
       <p data-i18n="help.why.p2">Over their whole life, including building the panels, turbines and dams, wind, solar and hydro typically emit only <b>a few percent</b> of what coal does for the same electricity. Some dams are an exception: plants rotting under their lakes release methane.</p>
-      <p class="analogy" data-i18n="help.analogy">💡 If the Emissions Clock is the <b>tap filling the bathtub</b>, this clock shows one of the main ways we are <b>turning the tap down</b>: electricity from the sun, wind or water is made without burning fuel.</p>
+      <p class="analogy" data-i18n="help.analogy">💡 If the CO₂ Emissions Tracker is the <b>tap filling the bathtub</b>, this page shows one of the main ways we are <b>turning the tap down</b>: electricity from the sun, wind or water is made without burning fuel.</p>
 
       <h3 data-i18n="help.share.h">Why the share matters as much as the total</h3>
       <p data-i18n="help.share.p">Electricity demand keeps growing. If renewables grow more slowly than demand, they only slow the rise in emissions. To bring emissions down, they need to grow <b>faster than demand</b> and push fossil fuels out of the mix. That's why each card shows the share of the country's electricity, not just the total.</p>
@@ -335,11 +335,9 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
   </dialog>
 
   <footer class="wrap foot">
-    <p data-i18n="f.about"><strong>Renewables Clock</strong> estimates how much electricity the world and major economies have generated from
+    <p data-i18n="f.about">The <strong>Renewable Energy Tracker</strong> estimates how much electricity the world and major economies have generated from
       solar, wind, hydro and other renewables so far this year, updated every second from official annual data.</p>
-    <p class="related" data-i18n="f.related">See also the <a href="https://ramialbatal.github.io/emissions-clock/">Emissions Clock</a>, the
-      <a href="https://ramialbatal.github.io/jobs-clock/">Jobs Clock</a>, the <a href="https://ramialbatal.github.io/peace-clock/">Peace Clock</a> and the <a href="https://ramialbatal.github.io/warming-clock/">Warming Clock</a> ·
-      Part of <a href="https://ramialbatal.github.io/">AI for things that matter</a></p>
+    <p class="related" data-i18n="f.related">See also: <a href="https://ramialbatal.github.io/co2-emissions-tracker/">CO₂ Emissions Tracker</a>, <a href="https://ramialbatal.github.io/unemployment-tracker/">Unemployment Tracker</a>, <a href="https://ramialbatal.github.io/peace-tracker/">Peace Tracker</a>, <a href="https://ramialbatal.github.io/global-warming-tracker/">Global Warming Tracker</a> · Part of <a href="https://ramialbatal.github.io/">AI for things that matter</a></p>
     <p data-i18n="f.links">Estimates only · data is pulled fresh on every visit</p>
   </footer>
 

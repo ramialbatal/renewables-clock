@@ -1,12 +1,12 @@
 // @ts-check
-/** Renewables Clock in French. Keys: see en.js and the data-i18n attributes in index.html. */
+/** Renewable Energy Tracker in French. Keys: see en.js and the data-i18n attributes in index.html. */
 export default {
-  "meta.title": "Horloge de l’énergie renouvelable en direct : le monde et chaque pays en temps réel",
-  "meta.description": "Regardez grandir, seconde après seconde, l’électricité renouvelable produite dans le monde. Une horloge en direct de l’énergie solaire, éolienne et hydraulique pour le monde, la Chine, les États-Unis, l’Inde, l’UE et d’autres grandes économies, fondée sur les données annuelles officielles d’Ember et de l’Energy Institute.",
-  "meta.title.all": "Horloge de l’énergie renouvelable en direct : le monde et chaque pays en temps réel",
-  "meta.title.solar": "Horloge de l’énergie solaire en direct : le monde et chaque pays en temps réel",
-  "meta.title.wind": "Horloge de l’énergie éolienne en direct : le monde et chaque pays en temps réel",
-  "meta.title.hydro": "Horloge de l’hydroélectricité en direct : le monde et chaque pays en temps réel",
+  "meta.title": "Suivi de l’énergie renouvelable : avance-t-elle assez vite ?",
+  "meta.description": "Regardez grandir, seconde après seconde, l’électricité renouvelable produite dans le monde. Un suivi en direct de l’énergie solaire, éolienne et hydraulique pour le monde, la Chine, les États-Unis, l’Inde, l’UE et d’autres grandes économies, fondée sur les données annuelles officielles d’Ember et de l’Energy Institute.",
+  "meta.title.all": "Suivi de l’énergie renouvelable : avance-t-elle assez vite ?",
+  "meta.title.solar": "Suivi de l’énergie solaire en direct : le monde et chaque pays",
+  "meta.title.wind": "Suivi de l’énergie éolienne en direct : le monde et chaque pays",
+  "meta.title.hydro": "Suivi de l’hydroélectricité en direct : le monde et chaque pays",
   "src.all.label": "Renouvelable",
   "src.solar.label": "Solaire",
   "src.wind.label": "Éolien",
@@ -20,7 +20,7 @@ export default {
   "src.wind.long": "électricité éolienne",
   "src.hydro.long": "hydroélectricité",
 
-  "h.title": "Horloge de l’énergie <span data-src-text>renouvelable</span>",
+  "h.title": "Suivi de l’énergie <span data-src-text>renouvelable</span>",
   "h.sub": "Combien d’électricité renouvelable le monde produit, en direct, et si elle progresse assez vite",
   "h.switch": "Choisir la source d’énergie",
   "h.all": "Tout",
@@ -71,7 +71,7 @@ export default {
   "help.why.h": "Pourquoi c’est important pour le climat",
   "help.why.p1": "La production d’électricité est <b>la première source de CO₂</b>, surtout à cause du charbon et du gaz que l’on brûle. Chaque mégawattheure qui vient du soleil, du vent ou de l’eau plutôt que du charbon évite environ <b>une tonne de CO₂</b> (à peu près deux fois moins quand il remplace du gaz).",
   "help.why.p2": "Sur toute leur durée de vie, construction des panneaux, des éoliennes et des barrages comprise, l’éolien, le solaire et l’hydraulique n’émettent en général que <b>quelques pour cent</b> de ce qu’émet le charbon pour la même quantité d’électricité. Certains barrages font exception : les plantes qui pourrissent sous leurs lacs rejettent du méthane.",
-  "help.analogy": "💡 Si l’Horloge des émissions montre le <b>robinet qui remplit la baignoire</b>, cette horloge montre l’un des principaux moyens de <b>fermer un peu ce robinet</b> : l’électricité du soleil, du vent ou de l’eau se produit sans brûler de combustible.",
+  "help.analogy": "💡 Si le Suivi des émissions montre le <b>robinet qui remplit la baignoire</b>, celui-ci montre l’un des principaux moyens de <b>fermer un peu ce robinet</b> : l’électricité du soleil, du vent ou de l’eau se produit sans brûler de combustible.",
   "help.share.h": "Pourquoi la part compte autant que le total",
   "help.share.p": "La demande d’électricité continue d’augmenter. Si les renouvelables progressent moins vite qu’elle, elles ne font que ralentir la hausse des émissions. Pour les faire baisser, elles doivent progresser <b>plus vite que la demande</b> et prendre la place des énergies fossiles. C’est pourquoi chaque fiche montre la part qu’elles occupent dans l’électricité du pays, et pas seulement le total.",
   "help.part.h": "L’électricité n’est qu’une partie de l’histoire",
@@ -79,8 +79,8 @@ export default {
   "help.src": "Sources : Ember ; Energy Institute ; GIEC, cinquième rapport d’évaluation (AR5), annexe III (émissions sur tout le cycle de vie par unité d’électricité) ; AIE, World Energy Outlook.",
   "help.done": "Compris",
 
-  "f.about": "<strong>L’Horloge des renouvelables</strong> estime la quantité d’électricité produite depuis le début de l’année par le monde et les grandes économies grâce au solaire, à l’éolien, à l’hydraulique et aux autres renouvelables. Elle est mise à jour chaque seconde à partir des données annuelles officielles.",
-  "f.related": "Voir aussi l’<a href=\"https://ramialbatal.github.io/emissions-clock/\">Horloge des émissions</a>, l’<a href=\"https://ramialbatal.github.io/jobs-clock/\">Horloge de l’emploi</a>, l’<a href=\"https://ramialbatal.github.io/peace-clock/\">Horloge de la paix</a> et l’<a href=\"https://ramialbatal.github.io/warming-clock/\">Horloge du réchauffement</a> · Fait partie de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
+  "f.about": "Le <strong>Suivi de l’énergie renouvelable</strong> estime la quantité d’électricité produite depuis le début de l’année par le monde et les grandes économies grâce au solaire, à l’éolien, à l’hydraulique et aux autres renouvelables. Il est mis à jour chaque seconde à partir des données annuelles officielles.",
+  "f.related": "Voir aussi : <a href=\"https://ramialbatal.github.io/co2-emissions-tracker/\">Suivi des émissions de CO₂</a>, <a href=\"https://ramialbatal.github.io/unemployment-tracker/\">Suivi du chômage</a>, <a href=\"https://ramialbatal.github.io/peace-tracker/\">Suivi de la paix</a>, <a href=\"https://ramialbatal.github.io/global-warming-tracker/\">Suivi du réchauffement</a> · Fait partie de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
   "f.links": "Estimations uniquement · données actualisées à chaque visite",
 
   "msg.power.clean": "l’énergie renouvelable",

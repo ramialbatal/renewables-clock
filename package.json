@@ -1,16 +1,16 @@
 {
-  "name": "renewables-clock",
+  "name": "renewable-energy-tracker",
   "version": "1.0.0",
   "private": true,
-  "description": "Live clock of the world's renewable electricity and progress toward tripling renewable capacity by 2030.",
+  "description": "Live tracker of the world's renewable electricity and progress toward tripling renewable capacity by 2030.",
   "type": "module",
   "license": "MIT",
   "author": "Rami Albatal",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ramialbatal/renewables-clock.git"
+    "url": "https://github.com/ramialbatal/renewable-energy-tracker.git"
   },
-  "homepage": "https://ramialbatal.github.io/renewables-clock/",
+  "homepage": "https://ramialbatal.github.io/renewable-energy-tracker/",
   "scripts": {
     "test": "node --test",
     "typecheck": "tsc -p jsconfig.json",
@@ -21,7 +21,7 @@
     "og-image": "node scripts/og-image.js"
   },
   "devDependencies": {
-    "clock-core": "github:ramialbatal/clock-core#307f69335484358a03b9143b91285fb4f21298e4",
+    "clock-core": "github:ramialbatal/clock-core#f81a2034f3ee78049fa1c356f71df08e03261ed7",
     "playwright": "1.48.2",
     "typescript": "5.6.3"
   },
