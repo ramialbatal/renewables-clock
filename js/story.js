@@ -1,11 +1,11 @@
 // @ts-check
 /**
  * Renewables Clock: the story's picture. The same 100 light bulbs stand for all the world's electricity in every
- * step, and only their colours change: first a guess, then what lights them today, how they changed since 2000,
- * Brazil's bulbs, and the years to come. The words are in index.html, the calculations in model.js; clock-core's
+ * step, and only their colours change: first a guess, then what lights them today, Brazil's bulbs, and the years to
+ * come. One step shows only the bulbs that turned green since 2000, in two rows: slowly at first, then fast. The words are in index.html, the calculations in model.js; clock-core's
  * startStory says which step is being read. The canvas sleeps as soon as the bulbs have settled.
  */
-import { fmt, isRtl, setText, t } from "clock-core";
+import { fmt, isRtl, setText, signed, t } from "clock-core";
 
 /** @typedef {[number, number, number]} RGB */
 /** @typedef {"lit" | "green" | "other" | "coal" | "gas" | "oil" | "nuclear"} Kind */
@@ -13,8 +13,8 @@ import { fmt, isRtl, setText, t } from "clock-core";
 
 /**
  * @typedef {object} StoryData
- * @property {Record<number, number>} green  renewable bulbs out of 100, by year
  * @property {Bulbs} today                   the latest year's bulbs, by source
+ * @property {{ from: number, to: number, years: number[] }[]} rows  the bulbs that turned green in each period, by year
  * @property {number} first                  first year of the replay
  * @property {number} last                   latest official year
  * @property {number} example                renewable bulbs in the example country
@@ -53,7 +53,7 @@ export function layoutBulbs(n, w, h) {
  * @param {HTMLElement} picture  the .story-picture: a [data-pic-num], a [data-pic-note], a canvas and a .pic-key
  * @param {StoryData} data
  */
-export function storyPicture(picture, { green, today, first, last, example }) {
+export function storyPicture(picture, { rows, today, first, last, example }) {
   const canvas = /** @type {HTMLCanvasElement} */ (picture.querySelector("canvas"));
   const ctx = /** @type {CanvasRenderingContext2D} */ (canvas.getContext("2d"));
   const key = /** @type {HTMLElement} */ (picture.querySelector(".pic-key"));
@@ -65,11 +65,10 @@ export function storyPicture(picture, { green, today, first, last, example }) {
   let L = layoutBulbs(100, 1, 1);
   let step = "bulbs", guess = 50, answered = false, perYear = 0;
   let year = first, end = first, speed = 0;    // the replay, in years a second; it runs while year < end
-  let w = 0, h = 0, dpr = 1, frame = 0, before = 0;
+  let w = 0, h = 0, dpr = 1, frame = 0, before = 0, after = 0;
 
-  /** Renewable bulbs at the replay's year. */
-  const greenNow = () => step === "years" ? green[Math.floor(year)] ?? today.green
-    : Math.min(100, today.green + perYear * Math.floor(year - last));
+  /** Renewable bulbs at the year reached in the look ahead. */
+  const greenNow = () => Math.min(100, today.green + perYear * Math.floor(year - last));
 
   /** Every bulb's kind in the current step, and the words above and below the picture. */
   function aim() {
@@ -81,6 +80,14 @@ export function storyPicture(picture, { green, today, first, last, example }) {
     } else if (step === "others") {
       groups = [["green", today.green], ["coal", today.coal], ["gas", today.gas], ["oil", today.oil], ["nuclear", today.nuclear]];
       caption = [100 - today.green, t("story.pic.others")];
+    } else if (step === "years") {
+      groups = [["green", 100]];   // only for the key: this step draws its own bulbs
+      const n = signed(rows.flatMap((r) => r.years).filter((y) => y <= year).length);
+      setText(num, isRtl() ? `\u2066${n}\u2069` : n);
+      setText(note, t("story.pic.more", { year: first }));
+      drawKey(groups);
+      if (!frame) frame = requestAnimationFrame(tick);
+      return;
     } else if (step !== "bulbs") {
       const n = step === "guess" ? today.green : step === "example" ? example : greenNow();
       groups = [["green", n], ["other", 100 - n]];
@@ -134,6 +141,13 @@ export function storyPicture(picture, { green, today, first, last, example }) {
       year = Math.min(end, year + dt * speed);
       aim();   // also asks for the next frame
     }
+    if (step === "years") {
+      after = year < end ? 0 : after + dt;
+      paintRows();
+      if (after < 1 && !reduce.matches && !frame) frame = requestAnimationFrame(tick);   // let the last glow fade
+      if (!frame) before = 0;
+      return;
+    }
     const pull = reduce.matches ? 1 : 1 - Math.exp(-dt * 9);
     let moving = false;
     for (const b of bulbs) {
@@ -148,26 +162,56 @@ export function storyPicture(picture, { green, today, first, last, example }) {
     if (!frame) before = 0;   // asleep: the next change starts its own clock
   }
 
-  function paint() {
+  /** One bulb. @param {number} x @param {number} y @param {number} s  its cell's width @param {string} rgb @param {number} glow  0 to 1 @param {boolean} on */
+  function bulb(x, y, s, rgb, glow, on) {
+    const r = s * 0.34;
+    if (on) { ctx.fillStyle = `rgba(${rgb},${0.14 + glow * 0.4})`; ctx.beginPath(); ctx.arc(x, y, r * (1.35 + glow * 0.25), 0, Math.PI * 2); ctx.fill(); }
+    // The glass: a circle that narrows into the neck
+    ctx.fillStyle = `rgb(${rgb})`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, Math.PI * 0.8, Math.PI * 0.2);
+    ctx.lineTo(x + r * 0.42, y + r * 1.25);
+    ctx.lineTo(x - r * 0.42, y + r * 1.25);
+    ctx.fill();
+    // The screw cap
+    ctx.fillStyle = "#8b9692";
+    ctx.fillRect(x - r * 0.4, y + r * 1.36, r * 0.8, r * 0.2);
+    ctx.fillRect(x - r * 0.28, y + r * 1.64, r * 0.56, r * 0.18);
+  }
+
+  function clear() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
-    const s = L.size, r = s * 0.34;
+  }
+
+  /** The bulbs that turned green, a row for each period: each lights up when the replay reaches its year. */
+  function paintRows() {
+    clear();
+    const text = 15, gap = 8, most = Math.max(1, ...rows.map((r) => r.years.length));
+    const s = Math.min(w / most, (h / rows.length - text - gap) / TALL, 56), high = text + gap + s * TALL;
+    let top = (h - high * rows.length) / 2;
+    ctx.font = `600 ${text - 1}px ${getComputedStyle(canvas).fontFamily}`;
+    ctx.textAlign = isRtl() ? "right" : "left";
+    for (const r of rows) {
+      const lit = r.years.filter((y) => y <= year).length;
+      ctx.fillStyle = "#eaf2ef";
+      ctx.fillText(t("story.pic.span", { from: r.from, to: r.to, n: isRtl() ? `\u2066${signed(lit)}\u2069` : signed(lit) }), isRtl() ? w : 0, top + text);
+      for (const [i, y] of r.years.entries()) {
+        const x = (i + 0.5) * s, on = y <= year;
+        const since = (year - y) / speed + after;   // seconds since it lit up
+        bulb(isRtl() ? w - x : x, top + text + gap + s * (TALL / 2 - 0.14), s, COLOURS[on ? "green" : "other"].join(), on && !reduce.matches ? Math.max(0, 1 - since * 1.6) : 0, on);
+      }
+      top += high;
+    }
+  }
+
+  function paint() {
+    if (step === "years") { paintRows(); return; }
+    clear();
+    const s = L.size;
     for (const [i, b] of bulbs.entries()) {
       const x = isRtl() ? w - L.cells[i].x : L.cells[i].x, y = L.cells[i].y - s * 0.14;
-      const rgb = b.c.map(Math.round).join();
-      const halo = b.kind === "other" ? 0 : 0.14 + b.glow * 0.4;
-      if (halo) { ctx.fillStyle = `rgba(${rgb},${halo})`; ctx.beginPath(); ctx.arc(x, y, r * (1.35 + b.glow * 0.25), 0, Math.PI * 2); ctx.fill(); }
-      // The glass: a circle that narrows into the neck
-      ctx.fillStyle = `rgb(${rgb})`;
-      ctx.beginPath();
-      ctx.arc(x, y, r, Math.PI * 0.8, Math.PI * 0.2);
-      ctx.lineTo(x + r * 0.42, y + r * 1.25);
-      ctx.lineTo(x - r * 0.42, y + r * 1.25);
-      ctx.fill();
-      // The screw cap
-      ctx.fillStyle = "#8b9692";
-      ctx.fillRect(x - r * 0.4, y + r * 1.36, r * 0.8, r * 0.2);
-      ctx.fillRect(x - r * 0.28, y + r * 1.64, r * 0.56, r * 0.18);
+      bulb(x, y, s, b.c.map(Math.round).join(), b.glow, b.kind !== "other");
     }
   }
 

@@ -156,3 +156,18 @@ export function bulbs(mix) {
  * @param {number} from
  */
 export const yearAllGreen = (green, perYear, from) => (green >= 100 ? from : perYear > 0 ? from + Math.ceil((100 - green) / perYear) : Infinity);
+
+/**
+ * The bulbs that turned green between two years, as the year each one did: the first year that reached one more than at
+ * the start. A bulb that goes out and comes back counts once. Empty if there are no more at the end than at the start.
+ * @param {Record<number, number>} green  renewable bulbs out of 100, by year
+ * @param {number} from @param {number} to
+ * @returns {number[]}
+ */
+export function newlyGreen(green, from, to) {
+  return Array.from({ length: Math.max(0, green[to] - green[from]) }, (_, i) => {
+    let y = from;
+    while (y < to && !(green[y] > green[from] + i)) y++;
+    return y;
+  });
+}

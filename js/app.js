@@ -7,7 +7,7 @@ import * as C from "clock-core";
 import CFG from "./config.js";
 import actions from "./actions.js";
 import sources from "./sources.js";
-import { indexGeneration, indexCapacity, generationEntry, capacityModel, bulbs } from "./model.js";
+import { indexGeneration, indexCapacity, generationEntry, capacityModel, bulbs, newlyGreen } from "./model.js";
 import { allHeadline, sourceHeadline, goalStatus, shareStatus, trendBadge, upFirst, guessComment, paceResult } from "./messages.js";
 import { renewablesScene } from "./scene.js";
 import { storyPicture } from "./story.js";
@@ -324,23 +324,22 @@ const startStory = C.once(async () => {
   const today = bulbs(long.years[last]), pace = Math.max(0, green[last] - green[last - 1]);
   const country = data[CFG.storyExample], mix = country.years[Math.max(...Object.keys(country.years).map(Number))];
   const example = bulbs(mix).green;
-  const sunWind = long.years[last];
+  const rows = [[first, middle], [middle, last]].map(([from, to]) => ({ from, to, years: newlyGreen(green, from, to) }));
   const share = (/** @type {number} */ y) => CFG.sources.all.parts.reduce((s, k) => s + long.years[y][k], 0) / long.years[y].total * 100;
   const average = (share(last) - share(middle)) / (last - middle);   // bulbs a year, not rounded
 
   C.fill("bulbs-green", today.green);
   C.fill("bulbs-fuel", today.coal + today.gas + today.oil);
   C.fill("bulbs-nuclear", today.nuclear);
-  C.fill("bulbs-sun-wind", C.shown(((sunWind.solar + sunWind.wind) / sunWind.total) * 100, 0));
-  C.fill("bulbs-first", green[first]);
-  C.fill("bulbs-middle", green[middle]);
+  C.fill("bulbs-slow", rows[0].years.length);
+  C.fill("bulbs-fast", rows[1].years.length);
+  C.fill("years-slow", middle - first);
+  C.fill("years-fast", last - middle);
   C.fill("bulbs-example", example);
   C.fill("bulbs-pace", pace);
-  C.fill("story-first", first);
-  C.fill("story-middle", middle);
 
   const box = $("story");
-  const picture = storyPicture(/** @type {HTMLElement} */ (box.querySelector(".story-picture")), { green, today, first, last, example });
+  const picture = storyPicture(/** @type {HTMLElement} */ (box.querySelector(".story-picture")), { rows, today, first, last, example });
 
   // The quiz
   const guess = /** @type {HTMLInputElement} */ ($("guess"));

@@ -129,6 +129,8 @@ export default {
   "story.pic.others": "bulbs that are not renewable",
   "story.pic.year": "renewable bulbs in {year}",
   "story.pic.example": "renewable bulbs in Brazil",
+  "story.pic.more": "more green bulbs than in {year}",
+  "story.pic.span": "{from} to {to}: {n}",
   "story.key.green": "Renewable",
   "story.key.other": "Not renewable",
   "story.key.coal": "Coal",
