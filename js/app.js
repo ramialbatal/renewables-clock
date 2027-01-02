@@ -3,7 +3,7 @@
  * Renewable Energy Tracker: loads the data, renders the page and runs the live counters.
  * Calculations live in model.js (pure, tested); settings in config.js; the picture behind the header in scene.js.
  */
-import * as C from "clock-core";
+import * as C from "data-story-kit";
 import CFG from "./config.js";
 import actions from "./actions.js";
 import sources from "./sources.js";

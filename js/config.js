@@ -6,7 +6,7 @@
  * Data is fetched live in the browser from Our World in Data, which sends
  * `Access-Control-Allow-Origin: *`, so no server is needed:
  *  - generation by source (TWh/year): Ember and the Energy Institute Statistical Review,
- *    chart "electricity-mix" (full CSV, filtered in the browser; see docs/lessons-learned in clock-core)
+ *    chart "electricity-mix" (full CSV, filtered in the browser; see docs/lessons-learned in data-story-kit)
  *  - installed renewable capacity (GW, end of year): IRENA, via the OWID indicator API
  *
  * To add a country, add { code, flag } to `countries` (ISO 3166-1 alpha-3 code; OWID uses OWID_* for aggregates;

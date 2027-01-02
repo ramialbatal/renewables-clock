@@ -3,8 +3,8 @@
 // the cover and the story work, nothing scrolls sideways, no em or en dashes reach the page, and no errors or warnings appear in the console.
 // Settings come from the "smoke" field in package.json.
 //
-//   npm run smoke                        uses the pinned clock-core release from jsDelivr
-//   CLOCK_CORE_DIR=../clock-core npm run smoke   serves clock-core from a local checkout instead
+//   npm run smoke                        uses the pinned data-story-kit release from jsDelivr
+//   KIT_DIR=../data-story-kit npm run smoke   serves data-story-kit from a local checkout instead
 //
 // Needs Playwright with Chromium (CI installs it; see .github/workflows/ci.yml).
 import { createServer } from "node:http";
@@ -18,7 +18,7 @@ const pkg = JSON.parse(await readFile("package.json", "utf8"));
 /** @type {{ ready?: string, ticking: string[], verdicts?: string[], hashes?: string[] }} */
 const cfg = pkg.smoke;
 const ROOT = resolve(".");
-const CORE_DIR = process.env.CLOCK_CORE_DIR ? resolve(process.env.CLOCK_CORE_DIR) : null;
+const CORE_DIR = process.env.KIT_DIR ? resolve(process.env.KIT_DIR) : null;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json" };
 
 const server = createServer(async (req, res) => {
@@ -56,8 +56,8 @@ for (const { query, hash, lang } of runs) {
     // Errors and warnings both fail the test: the clocks warn when a configured country has no data.
     page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") errors.push(`${m.type()}: ${m.text()}`); });
     if (CORE_DIR) {
-      await page.route(/cdn\.jsdelivr\.net\/gh\/ramialbatal\/clock-core@[^/]+\/(.+)$/, async (route) => {
-        const file = route.request().url().replace(/^.*clock-core@[^/]+\//, "");
+      await page.route(/cdn\.jsdelivr\.net\/gh\/ramialbatal\/data-story-kit@[^/]+\/(.+)$/, async (route) => {
+        const file = route.request().url().replace(/^.*data-story-kit@[^/]+\//, "");
         route.fulfill({ body: await readFile(join(CORE_DIR, file)), contentType: TYPES[/** @type {keyof typeof TYPES} */ (extname(file))] });
       });
     }
@@ -81,7 +81,7 @@ for (const { query, hash, lang } of runs) {
     }
     // The shared stylesheet really applied (a CSS syntax error fails silently): the answer banner has its colour stripe.
     const styled = await page.evaluate(() => { const a = document.getElementById("answer"); return !a || parseFloat(getComputedStyle(a).borderTopWidth) > 0; });
-    if (!styled) failures.push(`${name}: clock-core.css did not apply (answer banner has no colour stripe)`);
+    if (!styled) failures.push(`${name}: data-story-kit.css did not apply (answer banner has no colour stripe)`);
     // The picture behind the header painted (an error in the scene hides its canvas).
     const painted = await page.evaluate(() => {
       const c = document.querySelector("canvas.scene");
@@ -182,8 +182,8 @@ for (const lang of ["en", "ar"]) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") errors.push(`${m.type()}: ${m.text()}`); });
   if (CORE_DIR) {
-    await page.route(/cdn\.jsdelivr\.net\/gh\/ramialbatal\/clock-core@[^/]+\/(.+)$/, async (route) => {
-      const file = route.request().url().replace(/^.*clock-core@[^/]+\//, "");
+    await page.route(/cdn\.jsdelivr\.net\/gh\/ramialbatal\/data-story-kit@[^/]+\/(.+)$/, async (route) => {
+      const file = route.request().url().replace(/^.*data-story-kit@[^/]+\//, "");
       route.fulfill({ body: await readFile(join(CORE_DIR, file)), contentType: TYPES[/** @type {keyof typeof TYPES} */ (extname(file))] });
     });
   }

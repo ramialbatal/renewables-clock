@@ -2,10 +2,10 @@
 /**
  * Renewable Energy Tracker: the story's picture. The same 100 light bulbs stand for all the world's electricity in every
  * step, and only their colours change: first a guess, then what lights them today, Brazil's bulbs, and the years to
- * come. One step shows only the bulbs that turned green since 2000, in two rows: slowly at first, then fast. The words are in index.html, the calculations in model.js; clock-core's
+ * come. One step shows only the bulbs that turned green since 2000, in two rows: slowly at first, then fast. The words are in index.html, the calculations in model.js; data-story-kit's
  * startStory says which step is being read. The canvas sleeps as soon as the bulbs have settled.
  */
-import { fmt, isRtl, setText, signed, t } from "clock-core";
+import { fmt, isRtl, setText, signed, t } from "data-story-kit";
 
 /** @typedef {[number, number, number]} RGB */
 /** @typedef {"lit" | "green" | "other" | "coal" | "gas" | "oil" | "nuclear"} Kind */

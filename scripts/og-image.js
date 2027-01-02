@@ -2,8 +2,8 @@
 // coloured answer and the live number. Serves this repository locally and photographs the widget in card mode
 // (?embed=1&card=1) at 600x315, twice the pixel density. Run by .github/workflows/og-image.yml every week.
 //
-//   npm run og-image                             uses the pinned clock-core from jsDelivr
-//   CLOCK_CORE_DIR=../clock-core npm run og-image   serves clock-core from a local checkout instead
+//   npm run og-image                             uses the pinned data-story-kit from jsDelivr
+//   KIT_DIR=../data-story-kit npm run og-image   serves data-story-kit from a local checkout instead
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -12,7 +12,7 @@ import { extname, join, resolve, sep } from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const ROOT = resolve(".");
-const CORE_DIR = process.env.CLOCK_CORE_DIR ? resolve(process.env.CLOCK_CORE_DIR) : null;
+const CORE_DIR = process.env.KIT_DIR ? resolve(process.env.KIT_DIR) : null;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json" };
 
 const server = createServer(async (req, res) => {
@@ -31,8 +31,8 @@ const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
 const browser = await chromium.launch(proxy ? { proxy: { server: proxy, bypass: "127.0.0.1,localhost" } } : {});
 const page = await browser.newPage({ viewport: { width: 600, height: 315 }, deviceScaleFactor: 2, ignoreHTTPSErrors: true, locale: "en-US" });
 if (CORE_DIR) {
-  await page.route(/cdn\.jsdelivr\.net\/gh\/ramialbatal\/clock-core@[^/]+\/(.+)$/, async (route) => {
-    const file = route.request().url().replace(/^.*clock-core@[^/]+\//, "");
+  await page.route(/cdn\.jsdelivr\.net\/gh\/ramialbatal\/data-story-kit@[^/]+\/(.+)$/, async (route) => {
+    const file = route.request().url().replace(/^.*data-story-kit@[^/]+\//, "");
     route.fulfill({ body: await readFile(join(CORE_DIR, file)), contentType: TYPES[/** @type {keyof typeof TYPES} */ (extname(file))] });
   });
 }

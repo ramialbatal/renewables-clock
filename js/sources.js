@@ -1,10 +1,10 @@
 // @ts-check
 /**
- * "Where do these numbers come from?" (clock-core wireSources): every claim on the page, with links to the original
+ * "Where do these numbers come from?" (data-story-kit wireSources): every claim on the page, with links to the original
  * sources. The words are the from.<key>.t / from.<key>.x keys in js/i18n/*.js (every language). Check the links and the
  * figures in those words when a source brings out a new edition.
  */
-/** @type {import("clock-core").SourceNote[]} */
+/** @type {import("data-story-kit").SourceNote[]} */
 export default [
   { key: "bulbs", links: [
     { name: "Ember, Global Electricity Review 2026", url: "https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review/" },
