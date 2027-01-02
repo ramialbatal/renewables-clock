@@ -4,7 +4,7 @@
  * Each returns a clock-core Message (tone, icon, short title, one sentence). Keep them short and free of jargon;
  * numbers and method details belong behind "More". The words are in js/i18n/ (English in en.js).
  */
-import { shown, shownSign, pct, message, t, locale, addStrings } from "clock-core";
+import { shown, shownSign, pct, message, t, fmt, locale, addStrings, farYear, YEAR } from "clock-core";
 import { yearAllGreen } from "./model.js";
 import en from "./i18n/en.js";
 
@@ -31,13 +31,14 @@ const goalKey = (key) => (key === "tripled" || key === "onTrack" || key === "clo
  * @param {GoalKey | null} goal  verdict key from capacityModel, or null if unknown
  * @param {number} growth        world renewable generation, yearly change (0.086 = +8.6%)
  * @param {number} targetYear
+ * @param {{ times: number, last: number }} [need]  how many times last year's new capacity is needed every year
  * @returns {Message}
  */
-export function allHeadline(goal, growth, targetYear) {
+export function allHeadline(goal, growth, targetYear, need = { times: 0, last: 0 }) {
   if (goal == null) return sourceHeadline("clean", growth);
   const k = goalKey(goal);
   const tone = k === "tripled" || k === "onTrack" ? "ok" : k === "backwards" ? "bad" : "warn";
-  return message(tone, t(`msg.all.${k}.t`), t(`msg.all.${k}.x`, { year: targetYear }));
+  return message(tone, t(`msg.all.${k}.t`), t(`msg.all.${k}.x`, { year: targetYear, times: fmt[1].format(need.times), last: need.last }));
 }
 
 /**
@@ -58,12 +59,13 @@ export function sourceHeadline(key, growth) {
  * @param {number} growth     latest yearly growth of capacity (0.155)
  * @param {number} needed     growth needed per year to triple on time (0.164)
  * @param {number} year       the goal's year
+ * @param {number} last       latest official year
  * @returns {Message}
  */
-export function goalStatus(goal, growth, needed, year) {
+export function goalStatus(goal, growth, needed, year, last) {
   const k = goalKey(goal);
   if (k === "tripled") return message("ok", t("msg.goal.tripled"), t("msg.goal.done", { year }));
-  const text = t("msg.goal.text", { year, growth: pct(growth * 100), needed: pct(needed * 100) });
+  const text = t("msg.goal.text", { year, last, growth: pct(growth * 100), needed: pct(needed * 100) });
   const tone = k === "onTrack" ? "ok" : k === "backwards" ? "bad" : "warn";
   return message(tone, t(`msg.goal.${k}`), text);
 }
@@ -100,18 +102,25 @@ export function trendBadge(growth) {
  */
 export const guessComment = (guess, real) => t(Math.abs(guess - real) <= 3 ? "msg.guess.close" : guess > real ? "msg.guess.fewer" : "msg.guess.more");
 
+/** "around 2060" or "after 2100": a year, only as exact as it can be known. @param {number} year */
+function whenText(year) {
+  const far = farYear(year, YEAR);
+  return t(far.late ? "msg.when.after" : "msg.when.around", { year: far.year });
+}
+
 /**
  * The look ahead: when all 100 bulbs are green at the chosen pace. Green by 2050, the year most countries aim to
- * stop adding CO₂; red when it takes until after 2100 or never happens.
+ * stop adding CO₂; red when it takes until after 2100 or never happens. One year's pace can be unusually good or bad,
+ * so the average pace is given too.
  * @param {number} perYear  bulbs that turn green every year, as chosen
- * @param {number} today    the same, over the latest official year
- * @param {number} green    renewable bulbs in year `from`
- * @param {number} from     latest official year
+ * @param {{ green: number, year: number, pace: number, average: number, since: number }} now  renewable bulbs in the
+ *   latest official year, how many of them turned green that year, and on average every year since `since`
  * @returns {Message}
  */
-export function paceResult(perYear, today, green, from) {
-  const year = yearAllGreen(green, perYear, from), now = yearAllGreen(green, today, from);
-  const title = Number.isFinite(year) ? t("msg.pace.year", { year }) : t("msg.pace.never");
-  const text = perYear === today ? t("msg.pace.today") : Number.isFinite(now) ? t("msg.pace.compare", { year: now }) : "";
-  return message(year <= 2050 ? "ok" : year <= 2100 ? "warn" : "bad", title, text);
+export function paceResult(perYear, { green, year: last, pace, average, since }) {
+  const at = (/** @type {number} */ n) => yearAllGreen(green, n, last), year = at(perYear);
+  const title = Number.isFinite(year) ? t("msg.pace.year", { when: whenText(year) }) : t("msg.pace.never");
+  const text = perYear === pace && Number.isFinite(at(average)) ? t("msg.pace.today", { last, first: since, when: whenText(at(average)) })
+    : perYear !== pace && Number.isFinite(at(pace)) ? t("msg.pace.compare", { last, when: whenText(at(pace)) }) : "";
+  return message(year <= 2050 ? "ok" : year < 2100 ? "warn" : "bad", title, text);
 }

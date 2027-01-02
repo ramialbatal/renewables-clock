@@ -6,7 +6,7 @@
  */
 /** @type {import("clock-core").Action[]} */
 export default [
-  { icon: "☀️", key: "power", source: "IEA, World Energy Outlook 2020", url: "https://www.iea.org/reports/world-energy-outlook-2020" },
+  { icon: "☀️", key: "power", source: "IRENA, Renewable Power Generation Costs in 2025", url: "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf" },
   { icon: "💡", key: "efficiency", source: "IEA, Energy Efficiency 2023", url: "https://www.iea.org/reports/energy-efficiency-2023" },
   { icon: "🗳️", key: "grids", source: "IEA, Electricity Grids and Secure Energy Transitions (2023)", url: "https://www.iea.org/reports/electricity-grids-and-secure-energy-transitions" },
 ];

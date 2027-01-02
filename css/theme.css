@@ -28,6 +28,14 @@ body:not([data-src="all"]) .all-only { display: none; }
 .pic-key i { display: inline-block; width: 10px; height: 10px; margin-inline-end: 6px; border-radius: 50%; }
 .story-steps .quiz-tag { align-self: flex-start; margin: 0 0 6px; padding: 3px 12px; border-radius: 99px; background: var(--accent-2); color: var(--on-accent); font-size: .88rem; font-weight: 700; }
 #pace-result { margin: 8px 0 10px; }
-.story-steps #pace-title { margin: 0 0 2px; font-size: clamp(1rem, 4.8vw, 1.3rem); color: var(--text); }
-.story-steps #pace-text { margin: 0; }
+.story-steps #pace-result .sc-title { margin: 0 0 2px; font-size: clamp(1rem, 4.8vw, 1.3rem); color: var(--text); }
+.story-steps #pace-result .sc-text { margin: 0; }
+@media (max-height: 400px) { .story-steps #pace-result { padding: 6px 12px; } .story-steps #pace-result .sc-title { font-size: 1rem; } .story-steps #pace-result .sc-text { font-size: .85rem; line-height: 1.25; } }
 @media (max-height: 700px) { .pic-key { height: auto; min-height: 1.5em; } }   /* short screens: the bulbs need the room */
+
+/* Links to "Where do these numbers come from?" */
+.story-steps .sure { margin: 0 0 8px; }
+.sure .link-btn { font-size: .95rem; padding-block: 4px; }
+.from-row { margin: 28px 0 0; text-align: center; }
+@media (max-height: 400px) { .story-steps .sure { margin: 0; } .sure .link-btn { padding-block: 0; } }
+@media (max-width: 340px) and (max-height: 620px) { .story-steps :is(p, .sc-text) { font-size: .9rem; line-height: 1.35; } .story-steps h3 { font-size: 1.05rem; } }
