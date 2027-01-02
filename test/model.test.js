@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseCsv } from "clock-core";
-import { indexGeneration, indexCapacity, seriesFor, generationEntry, capacityModel, bulbs, yearAllGreen } from "../js/model.js";
+import { indexGeneration, indexCapacity, seriesFor, generationEntry, capacityModel, bulbs, newlyGreen, yearAllGreen } from "../js/model.js";
 import CFG from "../js/config.js";
 import "../js/messages.js";   // registers the English words (the "Tripled" verdict text)
 
@@ -53,6 +53,7 @@ test("capacityModel: world goal, on-track path, verdicts", () => {
   close(m.path(2031), 11000);                                // end of 2030
   close(m.now(2026), 5155);                                  // end of 2025
   close(m.multiple, 5155 / 3379);
+  close(m.samePace, 5155 + 5 * 693);              // 2025 added 693: the same every year until 2030
 });
 
 test("capacityModel: own tripling for countries, and the Tripled verdict", () => {
@@ -100,4 +101,10 @@ test("yearAllGreen: the year the last bulb turns green", () => {
   assert.equal(yearAllGreen(34, 10, 2025), 2032);   // 6.6 years: during the seventh
   assert.equal(yearAllGreen(34, 0, 2025), Infinity);
   assert.equal(yearAllGreen(100, 0, 2025), 2025);
+});
+
+test("newlyGreen: the year each extra bulb turned green, once each", () => {
+  const green = { 2000: 19, 2001: 18, 2002: 20, 2003: 19, 2004: 20, 2005: 23 };
+  assert.deepEqual(newlyGreen(green, 2000, 2005), [2002, 2005, 2005, 2005]);   // 20 in 2002; 21, 22 and 23 in 2005
+  assert.deepEqual(newlyGreen(green, 2000, 2001), []);                          // fewer than at the start
 });

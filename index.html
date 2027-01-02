@@ -72,10 +72,10 @@
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
   <link rel="preconnect" href="https://api.ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@25188339614ee26ad2a395fc1a5afec422ed4482/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@307f69335484358a03b9143b91285fb4f21298e4/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@25188339614ee26ad2a395fc1a5afec422ed4482/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@307f69335484358a03b9143b91285fb4f21298e4/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -310,9 +310,8 @@ so far   = annual × fraction of the year elapsed (UTC)</pre>
         <small data-i18n="s3.s">Nuclear power lights <span data-bulbs-nuclear></span>. It releases very little CO₂, but it is not renewable.</small>
       </div>
       <div data-step="years">
-        <h3 data-i18n="s4.h">Are more bulbs turning green?</h3>
-        <p data-i18n="s4.p">Yes, and faster than before. There were <b data-bulbs-first></b> in <span data-story-first></span>, and still only <b data-bulbs-middle></b> in <span data-story-middle></span>. But solar panels and wind turbines kept getting cheaper, and building took off: in <span data-latest></span> there were <b data-bulbs-green></b>.</p>
-        <small data-i18n="s4.s">In <span data-story-first></span>, the sun and the wind lit almost none of the 100 bulbs. In <span data-latest></span>, they lit <span data-bulbs-sun-wind></span>.</small>
+        <h3 data-i18n="s4.h">How fast are they turning green?</h3>
+        <p data-i18n="s4.p">Slowly at first: only <b data-bulbs-slow></b> more in <span data-years-slow></span> years. Then solar panels and wind turbines got much cheaper, and <b data-bulbs-fast></b> more turned green in just <span data-years-fast></span> years.</p>
       </div>
       <div data-step="example">
         <h3 data-i18n="s5.h">Could most of them be green?</h3>
