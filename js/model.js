@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Renewables Clock: pure data and model functions (no DOM, no network). Unit tested in test/model.test.js.
+ * Renewable Energy Tracker: pure data and model functions (no DOM, no network). Unit tested in test/model.test.js.
  */
 import { project, neededGrowth, verdict, shown, num, t, YEAR } from "clock-core";
 

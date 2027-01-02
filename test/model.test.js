@@ -1,4 +1,4 @@
-// Unit tests for the Renewables Clock model. Run with: npm test
+// Unit tests for the Renewable Energy Tracker model. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseCsv } from "clock-core";

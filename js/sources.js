@@ -11,7 +11,7 @@ export default [
     { name: "Our World in Data", url: "https://ourworldindata.org/grapher/electricity-mix" }] },
   { key: "live", links: [
     { name: "Our World in Data", url: "https://ourworldindata.org/renewable-energy" },
-    { name: "Our calculation (GitHub)", url: "https://github.com/ramialbatal/renewables-clock/blob/main/js/model.js" }] },
+    { name: "Our calculation (GitHub)", url: "https://github.com/ramialbatal/renewable-energy-tracker/blob/main/js/model.js" }] },
   { key: "goal", links: [
     { name: "United Nations, COP28 decision, paragraph 28", url: "https://unfccc.int/sites/default/files/resource/cma2023_16a01E.pdf" },
     { name: "COP28, Global Renewables and Energy Efficiency Pledge", url: "https://www.cop28.com/en/global-renewables-and-energy-efficiency-pledge" }] },
@@ -19,7 +19,7 @@ export default [
     { name: "IRENA capacity data, via Our World in Data", url: "https://ourworldindata.org/grapher/installed-global-renewable-energy-capacity-by-technology" },
     { name: "International Energy Agency, Renewables 2026", url: "https://www.iea.org/reports/renewables-2026/executive-summary" }] },
   { key: "year", links: [
-    { name: "Our calculation (GitHub)", url: "https://github.com/ramialbatal/renewables-clock/blob/main/js/model.js" }] },
+    { name: "Our calculation (GitHub)", url: "https://github.com/ramialbatal/renewable-energy-tracker/blob/main/js/model.js" }] },
   { key: "co2", links: [
     { name: "IPCC 2022, chapter 6", url: "https://www.ipcc.ch/report/ar6/wg3/downloads/report/IPCC_AR6_WGIII_Chapter06.pdf" },
     { name: "US Energy Information Administration", url: "https://www.eia.gov/tools/faqs/faq.php?id=74" },

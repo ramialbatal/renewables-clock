@@ -1,12 +1,12 @@
 // @ts-check
-/** Renewables Clock in Spanish. Keys: see en.js and the data-i18n attributes in index.html. */
+/** Renewable Energy Tracker in Spanish. Keys: see en.js and the data-i18n attributes in index.html. */
 export default {
-  "meta.title": "Reloj de energía renovable en directo: el mundo y los países en tiempo real",
-  "meta.description": "Mira cómo crece segundo a segundo la electricidad renovable del mundo. Un reloj en directo de la energía solar, eólica e hidráulica para el mundo, China, Estados Unidos, India, la UE y otras grandes economías, con datos anuales oficiales de Ember y el Energy Institute.",
-  "meta.title.all": "Reloj de energía renovable en directo: el mundo y los países en tiempo real",
-  "meta.title.solar": "Reloj de energía solar en directo: el mundo y los países en tiempo real",
-  "meta.title.wind": "Reloj de energía eólica en directo: el mundo y los países en tiempo real",
-  "meta.title.hydro": "Reloj de energía hidráulica en directo: el mundo y los países en tiempo real",
+  "meta.title": "Monitor de energía renovable: ¿crece lo bastante rápido?",
+  "meta.description": "Mira cómo crece segundo a segundo la electricidad renovable del mundo. Un seguimiento en directo de la energía solar, eólica e hidráulica para el mundo, China, Estados Unidos, India, la UE y otras grandes economías, con datos anuales oficiales de Ember y el Energy Institute.",
+  "meta.title.all": "Monitor de energía renovable: ¿crece lo bastante rápido?",
+  "meta.title.solar": "Monitor de energía solar en directo: el mundo y los países",
+  "meta.title.wind": "Monitor de energía eólica en directo: el mundo y los países",
+  "meta.title.hydro": "Monitor de energía hidráulica en directo: el mundo y los países",
   "src.all.label": "Renovable",
   "src.solar.label": "Solar",
   "src.wind.label": "Eólica",
@@ -20,7 +20,7 @@ export default {
   "src.wind.long": "electricidad eólica",
   "src.hydro.long": "hidroelectricidad",
 
-  "h.title": "Reloj de energía <span data-src-text>renovable</span>",
+  "h.title": "Monitor de energía <span data-src-text>renovable</span>",
   "h.sub": "Cuánta electricidad renovable produce el mundo, en directo, y si crece lo bastante rápido",
   "h.switch": "Elige la fuente de energía",
   "h.all": "Todas",
@@ -71,7 +71,7 @@ export default {
   "help.why.h": "Por qué importa para el clima",
   "help.why.p1": "Producir electricidad es <b>la mayor fuente de CO₂</b>, sobre todo por quemar carbón y gas. Cada megavatio hora que viene del sol, del viento o del agua en lugar de carbón evita alrededor de <b>una tonelada de CO₂</b> (más o menos la mitad cuando sustituye al gas).",
   "help.why.p2": "En toda su vida útil, incluida la construcción de paneles, aerogeneradores y presas, la eólica, la solar y la hidráulica suelen emitir solo <b>un pequeño porcentaje</b> de lo que emite el carbón para producir la misma electricidad. Algunas presas son la excepción: las plantas que se pudren bajo sus embalses liberan metano.",
-  "help.analogy": "💡 Si el Reloj de emisiones es el <b>grifo que llena la bañera</b>, este reloj muestra una de las principales formas de <b>cerrar un poco el grifo</b>: la electricidad del sol, del viento o del agua se produce sin quemar combustible.",
+  "help.analogy": "💡 Si el Monitor de emisiones es el <b>grifo que llena la bañera</b>, este muestra una de las principales formas de <b>cerrar un poco el grifo</b>: la electricidad del sol, del viento o del agua se produce sin quemar combustible.",
   "help.share.h": "Por qué la cuota importa tanto como el total",
   "help.share.p": "La demanda de electricidad no deja de crecer. Si las renovables crecen más despacio que la demanda, solo frenan el aumento de las emisiones. Para reducirlas, tienen que crecer <b>más rápido que la demanda</b> e ir desplazando a los combustibles fósiles. Por eso cada tarjeta muestra la cuota de la electricidad del país, y no solo el total.",
   "help.part.h": "La electricidad es solo una parte de la historia",
@@ -79,8 +79,8 @@ export default {
   "help.src": "Fuentes: Ember; Energy Institute; Quinto Informe de Evaluación del IPCC (AR5), anexo III (emisiones de todo el ciclo de vida por unidad de electricidad); Agencia Internacional de la Energía (AIE), World Energy Outlook.",
   "help.done": "Entendido",
 
-  "f.about": "<strong>El Reloj de renovables</strong> estima cuánta electricidad han generado en lo que va de año el mundo y las grandes economías con energía solar, eólica, hidráulica y otras renovables, actualizado cada segundo a partir de datos anuales oficiales.",
-  "f.related": "Mira también el <a href=\"https://ramialbatal.github.io/emissions-clock/\">Reloj de emisiones</a>, el <a href=\"https://ramialbatal.github.io/jobs-clock/\">Reloj del empleo</a>, el <a href=\"https://ramialbatal.github.io/peace-clock/\">Reloj de la paz</a> y el <a href=\"https://ramialbatal.github.io/warming-clock/\">Reloj del calentamiento</a> · Forma parte de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
+  "f.about": "El <strong>Monitor de energía renovable</strong> estima cuánta electricidad han generado en lo que va de año el mundo y las grandes economías con energía solar, eólica, hidráulica y otras renovables, actualizado cada segundo a partir de datos anuales oficiales.",
+  "f.related": "Mira también: <a href=\"https://ramialbatal.github.io/co2-emissions-tracker/\">Monitor de emisiones de CO₂</a>, <a href=\"https://ramialbatal.github.io/unemployment-tracker/\">Monitor del desempleo</a>, <a href=\"https://ramialbatal.github.io/peace-tracker/\">Monitor de la paz</a>, <a href=\"https://ramialbatal.github.io/global-warming-tracker/\">Monitor del calentamiento</a> · Forma parte de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
   "f.links": "Son estimaciones · los datos se actualizan en cada visita",
 
   "msg.power.clean": "la energía renovable",

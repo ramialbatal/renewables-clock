@@ -8,10 +8,10 @@
  */
 export default {
   // Page title, per view
-  "meta.title.all": "Live Renewable Energy Clock: World and Countries in Real Time",
-  "meta.title.solar": "Live Solar Power Clock: World and Countries in Real Time",
-  "meta.title.wind": "Live Wind Power Clock: World and Countries in Real Time",
-  "meta.title.hydro": "Live Hydro Power Clock: World and Countries in Real Time",
+  "meta.title.all": "Renewable Energy Tracker: Is It Growing Fast Enough?",
+  "meta.title.solar": "Solar Power Tracker: World and Countries, Live",
+  "meta.title.wind": "Wind Power Tracker: World and Countries, Live",
+  "meta.title.hydro": "Hydro Power Tracker: World and Countries, Live",
 
   // A source as the subject of a message ("solar power is booming"); messages.js capitalises the first letter
   "msg.power.clean": "renewable power",

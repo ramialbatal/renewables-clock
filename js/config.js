@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Renewables Clock settings: data sources, columns, energy sources, countries and the COP28 goal.
+ * Renewable Energy Tracker settings: data sources, columns, energy sources, countries and the COP28 goal.
  * Change things here first; the code reads everything from this object.
  *
  * Data is fetched live in the browser from Our World in Data, which sends
@@ -75,7 +75,7 @@ export default {
   storyExample: "BRA", // the story's country with mostly renewable electricity (its text names it: index.html, s5.*)
   homeMwh: 4,          // electricity an average European home uses in a year, rounded (a MWh is about three months)
   world: "OWID_WRL",
-  // Same countries as the Emissions Clock, so the two pages can be compared.
+  // Same countries as the CO₂ Emissions Tracker, so the two pages can be compared.
   countries: [
     { code: "CHN", flag: "🇨🇳" },
     { code: "USA", flag: "🇺🇸" },

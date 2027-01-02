@@ -1,6 +1,6 @@
-# Renewables Clock
+# Renewable Energy Tracker
 
-> A live, browser-based clock estimating renewable electricity (solar, wind, hydro and other renewables) generated so far this year for the world and major economies, and progress toward the COP28 goal of tripling renewable capacity by 2030. URL: https://ramialbatal.github.io/renewables-clock/
+> A live, browser-based tracker estimating renewable electricity (solar, wind, hydro and other renewables) generated so far this year for the world and major economies, and progress toward the COP28 goal of tripling renewable capacity by 2030. URL: https://ramialbatal.github.io/renewable-energy-tracker/
 
 ## What it shows
 - World and per-country renewable electricity generated so far in the current year, ticking every second, with a switch between all renewables, solar, wind and hydro.
@@ -9,7 +9,7 @@
 - A short story in six steps: the world's electricity as 100 light bulbs, how many are renewable, what lights the others, the change since 2000, Brazil as an example, and a slider to see when all 100 could be renewable.
 - A goal section: installed renewable capacity against the COP28 target of 11,000 GW by 2030, with the growth needed and a verdict (On track, Close, Off track).
 - Languages: English, French (?lang=fr), Spanish (?lang=es) and Arabic (?lang=ar).
-- An embeddable widget for other websites: https://ramialbatal.github.io/renewables-clock/?embed=1 (add &lang=fr, es or ar, and #solar, #wind or #hydro).
+- An embeddable widget for other websites: https://ramialbatal.github.io/renewable-energy-tracker/?embed=1 (add &lang=fr, es or ar, and #solar, #wind or #hydro).
 
 ## Data sources (fetched live from Our World in Data)
 - Electricity generation by source: Ember (yearly electricity data, CC BY 4.0) and the Energy Institute Statistical Review of World Energy.
@@ -19,4 +19,4 @@
 The latest official annual value is projected to the current year using the latest year-on-year change (capped at 50% a year), then spread evenly across the year. The live counters are a model, not a real-time measurement.
 
 ## Source code
-https://github.com/ramialbatal/renewables-clock (MIT licence)
+https://github.com/ramialbatal/renewable-energy-tracker (MIT licence)
