@@ -132,7 +132,7 @@ let goalTick = null;                   // set once capacity data arrives
 let worldCap = null;                   // world tripling-goal model, once capacity data arrives
 
 /**
- * The picture in the answer. All renewables: capacity and the path to triple it. One source: the power it makes.
+ * The picture in the answer. All renewables: capacity, where last year's pace leads, and the goal. One source: the power it makes.
  * Only official years are drawn; capacity is counted at the end of each year.
  * @param {SourceKey} srcKey @param {ReturnType<typeof generationEntry>} world
  */
@@ -141,9 +141,16 @@ function answerChart(srcKey, world) {
   if (srcKey === "all") {
     const m = worldCap;
     if (!m) return "";
-    const steps = Array.from({ length: K.targetYear - K.base + 1 }, (_, i) => K.base + i);
-    return C.promiseChart({ from, to: K.targetYear, now: m.p.lastYear, goal: t("a.chartGoal"),
-      real: m.history.filter(([y]) => y >= from), promise: steps.map((y) => [y, m.path(y + 1)]) });
+    const real = m.history.filter(([y]) => y >= K.base);   // from the year the goal counts from: the gap is easier to see
+    if (m.p.lastYear >= K.targetYear) return C.promiseChart({ from: K.base, to: m.p.lastYear, real });
+    /** @type {[number, number]} */
+    const today = [m.p.lastYear, m.p.lastValue];
+    // On track means the yearly growth, kept up, gets there: then draw that, so the picture never contradicts the title
+    const end = m.verdict.key === "onTrack" ? m.now(K.targetYear + 1) : m.samePace;
+    // Both lines start today: what adding the same every year gives, and what the goal needs
+    return C.promiseChart({ from: K.base, to: K.targetYear, now: m.p.lastYear, real,
+      goal: t("a.chartGoal"), promise: [today, [K.targetYear, K.target]],
+      pace: t("a.chartPace"), ahead: [today, [K.targetYear, end]] });
   }
   const years = world.years.filter((y) => y >= from);
   return C.promiseChart({ from, to: years[years.length - 1], real: years.map((y) => [y, world.series[y]]) });

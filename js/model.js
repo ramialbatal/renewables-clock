@@ -113,6 +113,8 @@ export function capacityModel(series, goal, target) {
   return {
     p, baseVal, goal: goalGw, needed,
     multiple,
+    /** Capacity at the end of the target year if every year adds as much as the last one did. */
+    samePace: p.lastValue + added * (goal.targetYear - p.lastYear),
     /** How many times last year's new capacity is needed, on average, every year until the goal. */
     times: (goalGw - p.lastValue) / (goal.targetYear - p.lastYear) / added,
     /** Official years, as [year, GW] @type {[number, number][]} */

@@ -53,6 +53,7 @@ test("capacityModel: world goal, on-track path, verdicts", () => {
   close(m.path(2031), 11000);                                // end of 2030
   close(m.now(2026), 5155);                                  // end of 2025
   close(m.multiple, 5155 / 3379);
+  close(m.samePace, 5155 + 5 * 693);              // 2025 added 693: the same every year until 2030
 });
 
 test("capacityModel: own tripling for countries, and the Tripled verdict", () => {
