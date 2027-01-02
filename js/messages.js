@@ -1,17 +1,17 @@
 // @ts-check
 /**
  * Renewable Energy Tracker: the plain-language messages shown to visitors. Pure functions, unit tested.
- * Each returns a clock-core Message (tone, icon, short title, one sentence). Keep them short and free of jargon;
+ * Each returns a data-story-kit Message (tone, icon, short title, one sentence). Keep them short and free of jargon;
  * numbers and method details belong behind "More". The words are in js/i18n/ (English in en.js).
  */
-import { shown, shownSign, pct, message, t, fmt, locale, addStrings, farYear, YEAR } from "clock-core";
+import { shown, shownSign, pct, message, t, fmt, locale, addStrings, farYear, YEAR } from "data-story-kit";
 import { yearAllGreen } from "./model.js";
 import en from "./i18n/en.js";
 
 addStrings("en", en);   // the English words; app.js adds the visitor's language on top
 
-/** @typedef {import("clock-core").Message} Message */
-/** @typedef {import("clock-core").Tone} Tone */
+/** @typedef {import("data-story-kit").Message} Message */
+/** @typedef {import("data-story-kit").Tone} Tone */
 /** @typedef {import("./model.js").GoalKey} GoalKey  "tripled", "onTrack", "close", "offTrack" or "backwards" */
 /** @typedef {"clean" | "all" | "solar" | "wind" | "hydro"} PowerKey */
 

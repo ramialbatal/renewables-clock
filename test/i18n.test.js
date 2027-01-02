@@ -9,7 +9,7 @@ import es from "../js/i18n/es.js";
 import ar from "../js/i18n/ar.js";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-/** Keys the page marks with data-i18n / data-i18n-attr (clock-core translates its own "core." keys). */
+/** Keys the page marks with data-i18n / data-i18n-attr (data-story-kit translates its own "core." keys). */
 const pageKeys = [...new Set([
   ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]),
   ...[...html.matchAll(/data-i18n-attr="([^"]+)"/g)].flatMap((m) => m[1].split(";").map((p) => p.split(":")[1].trim())),

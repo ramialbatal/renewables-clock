@@ -24,7 +24,7 @@ live widget (the answer and the counter), in the language and view you have open
 ## The story
 
 The page opens as slides: a cover with the answer and the live number, the story, then "All the numbers" (goal, countries
-and method). clock-core's `startDeck` and `startStory` run them.
+and method). data-story-kit's `startDeck` and `startStory` run them.
 
 The small picture on the cover compares two lines: the world's renewable capacity since 2015 (now estimated), and the
 steady growth from 2022 that would triple it by 2030 (`capacity` in `js/config.js`).
@@ -60,15 +60,15 @@ so the counters show year-to-date generation ticking in real time. This is a mod
 
 ```sh
 npm run serve        # then open http://localhost:8000
-npm install          # dev tools only: TypeScript checker, Playwright, clock-core (types and tests)
+npm install          # dev tools only: TypeScript checker, Playwright, data-story-kit (types and tests)
 npm run check        # house style + types + unit tests
 npx playwright install chromium   # once, for the smoke test
 npm run smoke        # real browser, real data, desktop and phone
 ```
 
 Settings live in `js/config.js`, calculations in `js/model.js` (unit tested), page code in `js/app.js`, the picture behind the header in `js/scene.js`, the story's picture in `js/story.js`. Shared helpers
-and styles come from [clock-core](https://github.com/ramialbatal/clock-core), pinned to an exact commit in `index.html` and `package.json`.
-How the clocks are built, lessons learned and rules for new code: [developer notes](https://github.com/ramialbatal/clock-core/tree/main/docs).
+and styles come from [data-story-kit](https://github.com/ramialbatal/data-story-kit), pinned to an exact commit in `index.html` and `package.json`.
+How the clocks are built, lessons learned and rules for new code: [developer notes](https://github.com/ramialbatal/data-story-kit/tree/main/docs).
 
 ## Contributing
 

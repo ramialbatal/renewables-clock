@@ -1,7 +1,7 @@
 // Unit tests for the plain-language messages. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addStrings, setLang } from "clock-core";
+import { addStrings, setLang } from "data-story-kit";
 import { allHeadline, sourceHeadline, goalStatus, shareStatus, trendBadge, guessComment, paceResult } from "../js/messages.js";
 import fr from "../js/i18n/fr.js";
 

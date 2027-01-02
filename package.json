@@ -21,7 +21,7 @@
     "og-image": "node scripts/og-image.js"
   },
   "devDependencies": {
-    "clock-core": "github:ramialbatal/clock-core#f81a2034f3ee78049fa1c356f71df08e03261ed7",
+    "data-story-kit": "github:ramialbatal/data-story-kit#3e9afe7207bdaea9667e903ab101d9dc40dc1711",
     "playwright": "1.48.2",
     "typescript": "5.6.3"
   },

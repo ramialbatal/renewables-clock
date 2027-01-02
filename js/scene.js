@@ -3,9 +3,9 @@
  * Renewable Energy Tracker: the picture behind the top of the page. A warm sun over green hills, a lake, wind turbines
  * turning, solar panels catching the light and grass swaying in the breeze. The view on show gets a little more
  * attention: a brighter sun for solar, faster turbines for wind, a livelier lake for hydro. Drawn with a 2D canvas;
- * clock-core's startScene runs it (see app.js).
+ * data-story-kit's startScene runs it (see app.js).
  */
-import { seeded } from "clock-core";
+import { seeded } from "data-story-kit";
 
 /** @typedef {[number, number, number]} RGB */
 /** @param {RGB} c @param {number} [a] */
@@ -31,7 +31,7 @@ function softDot() {
 /**
  * Build the renewables scene.
  * @param {() => string | undefined} source  the view on show ("all", "solar", "wind" or "hydro"), read every frame
- * @returns {import("clock-core").Scene}
+ * @returns {import("data-story-kit").Scene}
  */
 export function renewablesScene(source) {
   const dot = softDot();

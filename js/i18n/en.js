@@ -2,7 +2,7 @@
 /**
  * English words used by the code (messages.js and app.js). The page's own text is written in English in index.html;
  * fr.js, es.js and ar.js translate both: every key here, plus every data-i18n key in index.html.
- * Placeholders like {pct} are filled by clock-core's t(); keep them, in any order, in every translation.
+ * Placeholders like {pct} are filled by data-story-kit's t(); keep them, in any order, in every translation.
  * Energy sources' names live in config.js; translations give them as "src.<key>.label" (the button), "src.<key>.long"
  * and "src.<key>.inText" (the name inside a sentence, which each language shapes to fit its own sentences).
  */

@@ -1,7 +1,7 @@
 // Unit tests for the Renewable Energy Tracker model. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCsv } from "clock-core";
+import { parseCsv } from "data-story-kit";
 import { indexGeneration, indexCapacity, seriesFor, generationEntry, capacityModel, bulbs, newlyGreen, yearAllGreen } from "../js/model.js";
 import CFG from "../js/config.js";
 import "../js/messages.js";   // registers the English words (the "Tripled" verdict text)

@@ -7,7 +7,7 @@
   <meta name="description" data-i18n-attr="content:meta.description" content="Watch the world's renewable electricity grow second by second. A live tracker of solar, wind and hydro power for the world, China, the US, India, the EU and other major economies, based on official annual data from Ember and the Energy Institute.">
   <!-- Languages: English at the plain address, the others with ?lang=. The script below picks the language before
        the first paint (?lang=, then the visitor's last choice, then the browser), sets <html lang dir>, points the
-       canonical address at that language, and hides the page until the translation is in (clock-core translatePage). -->
+       canonical address at that language, and hides the page until the translation is in (data-story-kit translatePage). -->
   <link rel="canonical" href="https://ramialbatal.github.io/renewable-energy-tracker/">
   <link rel="alternate" hreflang="en" href="https://ramialbatal.github.io/renewable-energy-tracker/">
   <link rel="alternate" hreflang="fr" href="https://ramialbatal.github.io/renewable-energy-tracker/?lang=fr">
@@ -31,7 +31,7 @@
     })();
   </script>
   <meta name="robots" content="index, follow">
-  <!-- Visit counts: GoatCounter, no cookies, no personal data (clock-core startStats) -->
+  <!-- Visit counts: GoatCounter, no cookies, no personal data (data-story-kit startStats) -->
   <meta name="clock-stats" content="https://ramialbatal.goatcounter.com/count">
   <meta name="google-site-verification" content="3SuQ6XzVcD3pdgYeLcflAI5zGCyUTZUtEPxxrUPsIs4" />
   <meta name="theme-color" content="#0b0f0e">
@@ -72,10 +72,10 @@
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
   <link rel="preconnect" href="https://api.ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f81a2034f3ee78049fa1c356f71df08e03261ed7/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/data-story-kit@3e9afe7207bdaea9667e903ab101d9dc40dc1711/data-story-kit.css">
   <link rel="stylesheet" href="css/theme.css">
-  <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f81a2034f3ee78049fa1c356f71df08e03261ed7/clock-core.js" } }</script>
+  <!-- data-story-kit is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
+  <script type="importmap">{ "imports": { "data-story-kit": "https://cdn.jsdelivr.net/gh/ramialbatal/data-story-kit@3e9afe7207bdaea9667e903ab101d9dc40dc1711/data-story-kit.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {

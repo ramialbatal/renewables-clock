@@ -2,15 +2,15 @@
 /**
  * Renewable Energy Tracker: pure data and model functions (no DOM, no network). Unit tested in test/model.test.js.
  */
-import { project, neededGrowth, verdict, shown, num, t, YEAR } from "clock-core";
+import { project, neededGrowth, verdict, shown, num, t, YEAR } from "data-story-kit";
 
 /** @typedef {import("./config.js").Config} Config */
 /** @typedef {import("./config.js").Column} Column */
 /** @typedef {Record<Column, number> & { total: number }} YearMix  TWh by source for one year, plus the total. */
 /** @typedef {{ name: string, years: Record<number, YearMix> }} Entity */
 /** @typedef {Record<number, number>} Series */
-/** @typedef {import("clock-core").Verdict["key"] | "tripled"} GoalKey  a verdict key, or "tripled" once the goal is met */
-/** @typedef {{ cls: import("clock-core").Verdict["cls"], key: GoalKey, text: string }} GoalVerdict */
+/** @typedef {import("data-story-kit").Verdict["key"] | "tripled"} GoalKey  a verdict key, or "tripled" once the goal is met */
+/** @typedef {{ cls: import("data-story-kit").Verdict["cls"], key: GoalKey, text: string }} GoalVerdict */
 
 /**
  * Index generation rows (OWID "full" CSV) into { code: { name, years: { year: mix } } }.
